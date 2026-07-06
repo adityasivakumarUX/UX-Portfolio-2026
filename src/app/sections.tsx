@@ -465,7 +465,8 @@ export function NavBar({ onNavigatePage }: { onNavigatePage?: (view: string) => 
             {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <a
-                href="#"
+                href={resumePDF}
+                download="Aditya_Sivakumar_UX_Resume_Jul_2026.pdf"
                 className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl transition-all hover:opacity-90"
                 style={{
                   fontFamily: "'Inter', sans-serif",
@@ -870,7 +871,8 @@ export function StickyCTA() {
       style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(16px)", pointerEvents: visible ? "auto" : "none" }}
     >
       <a
-        href="#"
+        href={resumePDF}
+        download="Aditya_Sivakumar_UX_Resume_Jul_2026.pdf"
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:opacity-90 hover:scale-[1.02]"
         style={{ background: "linear-gradient(135deg,#a78bfa,#7c3aed)", fontFamily:"'Inter',sans-serif", boxShadow:"0 4px 20px rgba(124,58,237,0.35)" }}
       >
@@ -1019,7 +1021,8 @@ export function HeroSection() {
               </button>
 
               <a
-                href="#"
+                href={resumePDF}
+                download="Aditya_Sivakumar_UX_Resume_Jul_2026.pdf"
                 className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium border border-border text-foreground/70 hover:text-foreground hover:border-white/18 hover:bg-white/[0.03] transition-all duration-200"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
@@ -3661,7 +3664,7 @@ export function ContactSection() {
                 key={i}
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
+                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 download={(c as any).download || undefined}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
