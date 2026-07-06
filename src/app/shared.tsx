@@ -1,4 +1,97 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, createContext, useContext, useLayoutEffect } from "react";
+
+/* ══════════════════════════════════════════
+   Theme system
+══════════════════════════════════════════ */
+
+interface ThemeCtx { isDark: boolean; toggle: () => void; }
+const ThemeContext = createContext<ThemeCtx>({ isDark: false, toggle: () => {} });
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const saved = localStorage.getItem("portfolio-theme");
+    return saved === "dark";
+  });
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  return (
+    <ThemeContext.Provider value={{ isDark, toggle: () => setIsDark(p => !p) }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme(): ThemeCtx { return useContext(ThemeContext); }
+
+export function useThemeVars() {
+  const { isDark } = useTheme();
+  return {
+    navBg:      isDark ? "rgba(9,9,11,0.92)"      : "rgba(248,249,251,0.92)",
+    drawerBg:   isDark ? "rgba(9,9,11,0.97)"      : "rgba(248,249,251,0.97)",
+    diagBg:     isDark ? "#0d0d10"                : "#EFF1F5",
+    elevated:   isDark ? "#111114"                : "#FFFFFF",
+    overlayXs:  isDark ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.025)",
+    overlaySm:  isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.06)",
+    overlayMd:  isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.10)",
+    overlayHov: isDark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)",
+    gridPx:     isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.07)",
+    stickyBg:   isDark ? "rgba(9,9,11,0.9)"       : "rgba(248,249,251,0.92)",
+  };
+}
+
+export function ThemeToggle() {
+  const { isDark, toggle } = useTheme();
+  return (
+    <button onClick={toggle} aria-label={isDark ? "Light mode" : "Dark mode"}
+      className="w-9 h-9 rounded-xl flex items-center justify-center border border-border
+                 hover:bg-muted/60 transition-colors duration-200 flex-shrink-0">
+      {isDark ? (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+             className="text-muted-foreground">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      ) : (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+             className="text-muted-foreground">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      )}
+    </button>
+  );
+}
+
+/* ══════════════════════════════════════════
+   Navigation Context — view state shared across all pages
+══════════════════════════════════════════ */
+
+type ViewType = "home"|"arcone"|"nestle"|"clarity"|"leadership"|"aiux"|"career";
+
+interface NavCtx {
+  currentView: ViewType;
+  navigate: (view: ViewType) => void;
+}
+
+const NavContext = createContext<NavCtx>({ currentView: "home", navigate: () => {} });
+
+export function NavProvider({
+  currentView, navigate, children,
+}: { currentView: ViewType; navigate: (v: ViewType) => void; children: React.ReactNode }) {
+  return (
+    <NavContext.Provider value={{ currentView, navigate }}>
+      {children}
+    </NavContext.Provider>
+  );
+}
+
+export function useNav(): NavCtx { return useContext(NavContext); }
 
 /* ─── Animated counter hook ─── */
 export function useCountUp(target: number, duration = 1800, active = false) {
@@ -95,7 +188,7 @@ export function Card({ children, className = "", style = {} }: { children: React
   return (
     <div
       className={`bg-card border border-border rounded-[20px] ${className}`}
-      style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(255,255,255,0.04) inset", ...style }}
+      style={{ boxShadow: "var(--shadow-card)", ...style }}
     >
       {children}
     </div>
@@ -115,8 +208,8 @@ export function BentoCard({ children, className = "", gradient, accentColor, spa
     <div
       className={`relative rounded-[20px] border border-border overflow-hidden flex flex-col ${span} ${className}`}
       style={{
-        background: gradient ?? "#111114",
-        boxShadow: "0 1px 2px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.04) inset",
+        background: gradient ? `${gradient}, var(--card)` : "var(--card)",
+        boxShadow: "var(--shadow-card)",
       }}
     >
       {accentColor && (

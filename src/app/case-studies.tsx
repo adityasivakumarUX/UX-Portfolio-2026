@@ -9,8 +9,8 @@ import {
   Building2, ShoppingBag, Plane, TrendingDown, Zap as ZapIcon,
   LayoutGrid, GalleryVertical,
 } from "lucide-react";
-import { useScrollProgress, useActiveSectionBase } from "./shared";
-import { VisualAIPlatform, VisualNPSPlatform } from "./sections";
+import { useScrollProgress, useActiveSectionBase, useThemeVars, useNav } from "./shared";
+import { VisualAIPlatform, VisualNPSPlatform, VisualTravelPlatform, GlobalNav, Breadcrumb, ContinueExploring } from "./sections";
 
 /* ═══════════════════════════════════════════════════════════
    CASE STUDY — Enterprise Design System
@@ -183,11 +183,11 @@ export function ArchitectureDiagram() {
 
   return (
     <div className="rounded-[20px] border border-border overflow-hidden"
-      style={{ background: "#0d0d10", boxShadow: "0 1px 2px rgba(0,0,0,0.6) inset" }}>
+      style={{ background: "var(--diagram-bg)", boxShadow: "0 1px 2px rgba(0,0,0,0.6) inset" }}>
 
       {/* Grid overlay */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-        style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
+        style={{ backgroundImage: "linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
 
       <div className="relative p-8">
         <div className="text-[10px] text-muted-foreground/30 text-center mb-6 uppercase tracking-widest"
@@ -202,7 +202,7 @@ export function ArchitectureDiagram() {
           <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
             {["Platform","Analytics","Commerce","Mobile","Payments","Admin","Reporting"].map((p, i) => (
               <div key={p} className="rounded-xl border border-border py-2 px-1 text-center transition-colors duration-300 hover:border-violet-500/30 cursor-default"
-                style={{ background: "rgba(255,255,255,0.02)" }}>
+                style={{ background: "var(--overlay-xs)" }}>
                 <div className="text-[9px] font-medium text-muted-foreground/60" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{p}</div>
               </div>
             ))}
@@ -275,7 +275,7 @@ export function TokenFlowBlock() {
   ];
   return (
     <div className="rounded-2xl border border-border overflow-hidden"
-      style={{ background: "#0d0d10", fontFamily: "'JetBrains Mono',monospace" }}>
+      style={{ background: "var(--diagram-bg)", fontFamily: "'JetBrains Mono',monospace" }}>
       {/* Header bar */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
         {["#fb7185","#f59e0b","#34d399"].map(c => <div key={c} className="w-3 h-3 rounded-full" style={{ background: c }} />)}
@@ -311,9 +311,9 @@ export function FigmaVariablesVisual() {
     { name: "Spacing",       modes: ["Default","Dense"],              vars: 24, color: "#34d399" },
   ];
   return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "#0d0d10" }}>
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "var(--diagram-bg)" }}>
       {/* Fake Figma header */}
-      <div className="flex items-center gap-3 px-5 py-3 border-b border-border" style={{ background: "#111114" }}>
+      <div className="flex items-center gap-3 px-5 py-3 border-b border-border" style={{ background: "var(--elevated)" }}>
         <div className="w-4 h-4 rounded-sm" style={{ background: "linear-gradient(135deg,#a78bfa,#60a5fa)" }} />
         <span className="text-[10px] font-medium text-foreground/60" style={{ fontFamily: "'Inter',sans-serif" }}>
           Local Variables · Meridian Design System
@@ -358,7 +358,7 @@ export function HandoffPipeline() {
     { label: "Product Codebase", sub: "Import & consume",    color: "#f59e0b", icon: "</>" },
   ];
   return (
-    <div className="rounded-[20px] border border-border p-6 lg:p-8" style={{ background: "#0d0d10" }}>
+    <div className="rounded-[20px] border border-border p-6 lg:p-8" style={{ background: "var(--diagram-bg)" }}>
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         {stages.map((s, i) => (
           <div key={i} className="flex sm:flex-col items-center gap-3 flex-1 w-full sm:w-auto">
@@ -475,7 +475,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
 
       {/* ── Sticky top bar ── */}
       <div className="fixed top-0 left-0 right-0 z-50 border-b border-border"
-        style={{ background: "rgba(9,9,11,0.92)", backdropFilter: "blur(20px)" }}>
+        style={{ background: "var(--nav-bg)", backdropFilter: "blur(20px)" }}>
         {/* Progress bar */}
         <div className="absolute bottom-0 left-0 h-[1px] transition-all duration-150"
           style={{ width: `${progress}%`, background: "linear-gradient(90deg,#7c3aed,#a78bfa)" }} />
@@ -497,7 +497,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                 className="px-2.5 py-1 text-[10px] rounded-lg transition-all duration-200"
                 style={{
                   fontFamily: "'JetBrains Mono',monospace",
-                  color: active === t.id ? "#a78bfa" : "rgba(236,236,236,0.35)",
+                  color: active === t.id ? "#a78bfa" : "var(--text-alpha-35))",
                   background: active === t.id ? "rgba(167,139,250,0.08)" : "transparent",
                 }}>
                 {t.label}
@@ -515,12 +515,12 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
       {/* Mobile TOC dropdown */}
       {menuOpen && (
         <div className="fixed top-14 left-0 right-0 z-40 border-b border-border lg:hidden"
-          style={{ background: "rgba(9,9,11,0.97)", backdropFilter: "blur(20px)" }}>
+          style={{ background: "var(--drawer-bg)", backdropFilter: "blur(20px)" }}>
           <div className="max-w-7xl mx-auto px-6 py-4 grid grid-cols-2 gap-1">
             {EDS_TOC.map(t => (
               <button key={t.id} onClick={() => scrollTo(t.id)}
                 className="text-left px-3 py-2 text-xs rounded-lg hover:bg-white/5 transition-colors"
-                style={{ color: active === t.id ? "#a78bfa" : "rgba(236,236,236,0.5)", fontFamily: "'Inter',sans-serif" }}>
+                style={{ color: active === t.id ? "#a78bfa" : "var(--text-alpha-45))", fontFamily: "'Inter',sans-serif" }}>
                 {t.label}
               </button>
             ))}
@@ -532,7 +532,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
       <div className="pt-14 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 opacity-[0.03]"
-            style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+            style={{ backgroundImage: "linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="absolute top-0 left-1/4 w-96 h-96"
             style={{ background: "radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%)", filter: "blur(48px)" }} />
           <div className="absolute bottom-0 right-1/4 w-64 h-64"
@@ -569,7 +569,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                   { label: "Outcome", value: "Improved consistency · Better collaboration · Scalable delivery · Future-ready architecture" },
                 ].map(({ label, value }) => (
                   <div key={label} className="rounded-xl border border-border p-3.5"
-                    style={{ background: "rgba(255,255,255,0.02)" }}>
+                    style={{ background: "var(--overlay-xs)" }}>
                     <div className="text-[9px] text-muted-foreground/40 mb-1 uppercase tracking-widest"
                       style={{ fontFamily: "'JetBrains Mono',monospace" }}>{label}</div>
                     <div className="text-xs font-medium text-foreground/80"
@@ -604,11 +604,11 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     className="w-full text-left px-3 py-2 rounded-lg text-xs transition-all duration-200 flex items-center gap-2.5 group"
                     style={{
                       fontFamily: "'Inter',sans-serif",
-                      color: active === t.id ? "#ececec" : "rgba(236,236,236,0.35)",
+                      color: active === t.id ? "var(--foreground)" : "var(--text-alpha-35))",
                       background: active === t.id ? "rgba(167,139,250,0.07)" : "transparent",
                     }}>
                     <div className="w-1 h-1 rounded-full shrink-0 transition-all duration-200"
-                      style={{ background: active === t.id ? "#a78bfa" : "rgba(255,255,255,0.15)" }} />
+                      style={{ background: active === t.id ? "#a78bfa" : "var(--text-alpha-15)" }} />
                     {t.label}
                   </button>
                 ))}
@@ -639,7 +639,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                   <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ delay: i * 0.06 }}
                     className="rounded-2xl border border-border p-6 border-l-2"
-                    style={{ background: "rgba(255,255,255,0.02)", borderLeftColor: accent }}>
+                    style={{ background: "var(--overlay-xs)", borderLeftColor: accent }}>
                     <div className="text-[10px] font-medium uppercase tracking-widest mb-2"
                       style={{ color: accent, fontFamily: "'JetBrains Mono',monospace" }}>{block.heading}</div>
                     <p className="text-sm text-muted-foreground/80 leading-relaxed"
@@ -648,7 +648,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                 ))}
                 {/* Vision pull quote */}
                 <div className="rounded-[20px] border border-border p-8 md:p-12 relative overflow-hidden"
-                  style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.07) 0%,rgba(17,17,20,0) 60%)" }}>
+                  style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.07) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)" }}>
                   <div className="absolute top-0 left-0 right-0 h-px"
                     style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.4),transparent)" }} />
                   <div className="text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-4"
@@ -668,7 +668,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
             {/* 02 — Design Philosophy */}
             {cs("philosophy", "02", "Design Philosophy", (
               <div className="rounded-[20px] border border-border p-8 md:p-12 relative overflow-hidden"
-                style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.05) 0%,rgba(17,17,20,0) 70%)" }}>
+                style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.05) 0%,var(--dark-gradient,rgba(0,0,0,0)) 70%)" }}>
                 <div className="absolute top-0 left-0 right-0 h-px"
                   style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.3),transparent)" }} />
                 <p className="text-2xl md:text-3xl font-bold text-foreground/90 leading-tight mb-8"
@@ -705,7 +705,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                           <div className="w-2.5 h-2.5 rounded-full" style={{ background: layerColors[i] }} />
                         </div>
                         <div className="flex-1 rounded-2xl border border-border p-4 hover:border-white/14 transition-colors"
-                          style={{ background: "rgba(255,255,255,0.02)" }}>
+                          style={{ background: "var(--overlay-xs)" }}>
                           <div className="flex items-center gap-3 mb-1">
                             <span className="text-sm font-semibold text-foreground/85"
                               style={{ color: layerColors[i], fontFamily: "'Bricolage Grotesque',sans-serif" }}>{layer.label}</span>
@@ -727,7 +727,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                   <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                     className="rounded-2xl border border-border p-6 hover:border-white/14 transition-all duration-300 group"
-                    style={{ background: "rgba(255,255,255,0.02)" }}>
+                    style={{ background: "var(--overlay-xs)" }}>
                     <div className="w-9 h-9 rounded-xl border border-border flex items-center justify-center mb-4"
                       style={{ background: "rgba(167,139,250,0.07)" }}>
                       <p.icon size={15} style={{ color: accent }} />
@@ -748,7 +748,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                   <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ delay: i * 0.05 }}
                     className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-                    style={{ background: "rgba(255,255,255,0.02)" }}>
+                    style={{ background: "var(--overlay-xs)" }}>
                     <div className="text-2xl mb-3 text-foreground/30" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{f.icon}</div>
                     <div className="text-sm font-bold text-foreground/85 mb-0.5"
                       style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{f.label}</div>
@@ -772,7 +772,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.05 }}
                       className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="w-2 h-2 rounded-full mb-3" style={{ background: item.color }} />
                       <h4 className="text-sm font-bold text-foreground/85 mb-2"
                         style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{item.title}</h4>
@@ -804,7 +804,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     { type: "Theme Tokens",      color: "#34d399", desc: "Mode-specific values for light, dark, and high-contrast themes.", ex: "--surface-default" },
                   ].map((t, i) => (
                     <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="text-[10px] font-medium mb-2" style={{ color: t.color, fontFamily: "'JetBrains Mono',monospace" }}>{t.type}</div>
                       <p className="text-xs text-muted-foreground/60 leading-relaxed mb-3" style={{ fontFamily: "'Inter',sans-serif" }}>{t.desc}</p>
                       <code className="text-[10px]" style={{ color: "rgba(52,211,153,0.7)", fontFamily: "'JetBrains Mono',monospace" }}>{t.ex}</code>
@@ -843,7 +843,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     <motion.div key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.06 }}
                       className="rounded-2xl border border-border p-5 hover:border-white/14 transition-all duration-300"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="w-2 h-2 rounded-full mb-3" style={{ background: c.color }} />
                       <div className="text-sm font-bold text-foreground/85 mb-2"
                         style={{ color: c.color, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{c.cat}</div>
@@ -865,7 +865,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {EDS_EXPERIENCE_PATTERNS.map((p, i) => (
                     <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="flex items-center gap-3 mb-2">
                         <div className="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold"
                           style={{ background: "rgba(167,139,250,0.1)", color: accent, fontFamily: "'JetBrains Mono',monospace" }}>
@@ -901,7 +901,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                           <div className="w-2.5 h-2.5 rounded-full" style={{ background: operatingColors[i] }} />
                         </div>
                         <div className="flex-1 rounded-2xl border border-border p-4 hover:border-white/14 transition-colors"
-                          style={{ background: "rgba(255,255,255,0.02)" }}>
+                          style={{ background: "var(--overlay-xs)" }}>
                           <div className="text-sm font-semibold mb-1"
                             style={{ color: operatingColors[i], fontFamily: "'Bricolage Grotesque',sans-serif" }}>{layer.label}</div>
                           <p className="text-[11px] text-muted-foreground/55 leading-relaxed"
@@ -940,7 +940,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                           <div className="w-2.5 h-2.5 rounded-full" style={{ background: governanceColors[i] }} />
                         </div>
                         <div className="flex-1 rounded-2xl border border-border p-4 hover:border-white/14 transition-colors"
-                          style={{ background: "rgba(255,255,255,0.02)" }}>
+                          style={{ background: "var(--overlay-xs)" }}>
                           <div className="text-sm font-semibold mb-1"
                             style={{ color: governanceColors[i], fontFamily: "'Bricolage Grotesque',sans-serif" }}>{layer.label}</div>
                           <p className="text-[11px] text-muted-foreground/55 leading-relaxed"
@@ -968,7 +968,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.06 }}
                       className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="w-2 h-2 rounded-full mb-3" style={{ background: accent }} />
                       <h4 className="text-sm font-bold text-foreground/85 mb-2"
                         style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{cap.title}</h4>
@@ -991,7 +991,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                 <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                   {["Figma Variables","Design Tokens","JSON","Component Library","Developers","Enterprise Applications"].map((stage, i) => (
                     <div key={i} className="rounded-xl border border-border p-3 text-center"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="text-[10px] font-medium text-foreground/70 leading-snug"
                         style={{ fontFamily: "'JetBrains Mono',monospace" }}>{stage}</div>
                     </div>
@@ -1005,14 +1005,14 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
               <div>
                 <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8"
                   style={{ fontFamily: "'Inter',sans-serif" }}>
-                  The Enterprise Experience Design System delivered organizational outcomes that extended far beyond visual consistency.
+                  The Enterprise Design System delivered organizational outcomes that extended far beyond visual consistency.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {EDS_IMPACT_NEW.map((item, i) => (
                     <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.04 }}
                       className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors flex gap-4"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5" style={{ background: item.color }} />
                       <div>
                         <div className="text-sm font-bold text-foreground/85 mb-1.5"
@@ -1033,7 +1033,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                   <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                     className="grid grid-cols-12 gap-5 rounded-2xl border border-border p-6 hover:border-white/14 transition-colors"
-                    style={{ background: "rgba(255,255,255,0.02)" }}>
+                    style={{ background: "var(--overlay-xs)" }}>
                     <div className="col-span-1">
                       <span className="text-sm font-bold"
                         style={{ color: accent, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{l.n}</span>
@@ -1061,7 +1061,7 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
                     <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                       className="rounded-2xl border border-border p-6 hover:border-white/14 transition-all duration-300"
-                      style={{ background: "rgba(255,255,255,0.02)" }}>
+                      style={{ background: "var(--overlay-xs)" }}>
                       <div className="w-2 h-2 rounded-full mb-4" style={{ background: v.color }} />
                       <h4 className="text-sm font-bold text-foreground/85 mb-2"
                         style={{ color: v.color, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{v.title}</h4>
@@ -1077,12 +1077,12 @@ export function CaseStudyEDS({ onBack }: { onBack: () => void }) {
             {cs("reflection", "18", "Final Reflection", (
               <div>
                 <div className="rounded-[20px] border border-border p-8 md:p-12 relative overflow-hidden"
-                  style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.07) 0%,rgba(17,17,20,0) 60%)" }}>
+                  style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.07) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)" }}>
                   <div className="absolute top-0 left-0 right-0 h-px"
                     style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.4),transparent)" }} />
                   <blockquote className="text-xl md:text-2xl font-bold text-foreground/85 leading-[1.4] mb-0"
                     style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>
-                    "The greatest achievement of this project was never the number of components created. It was establishing a shared language that empowered designers, engineers, product teams, and business stakeholders to collaborate with confidence. The Enterprise Experience Design System became more than a design asset — it became the foundation for building scalable digital products."
+                    "The greatest achievement of this project was never the number of components created. It was establishing a shared language that empowered designers, engineers, product teams, and business stakeholders to collaborate with confidence. The Enterprise Design System became more than a design asset — it became the foundation for building scalable digital products."
                   </blockquote>
                 </div>
 
@@ -1124,6 +1124,31 @@ export function CS({ id, n, label, children, accent = "#a78bfa" }: { id: string;
   );
 }
 
+/* ── Shared expandable accordion used by all case studies ── */
+export function CSAccordion({ label, accent = "#a78bfa", children }: { label: string; accent?: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-xl border border-border overflow-hidden transition-colors duration-200 hover:border-white/12">
+      <button onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-white/[0.02] transition-colors group">
+        <div className="flex items-center gap-2.5">
+          <div className="w-1.5 h-1.5 rounded-full" style={{ background: accent, opacity: 0.5 }} />
+          <span className="text-sm font-medium text-muted-foreground/60 group-hover:text-foreground/80 transition-colors" style={{ fontFamily:"'Inter',sans-serif" }}>
+            Explore More: {label}
+          </span>
+        </div>
+        <ChevronRight size={14} className="text-muted-foreground/35 flex-shrink-0 transition-transform duration-300"
+          style={{ transform: open ? "rotate(90deg)" : "rotate(0deg)" }} />
+      </button>
+      {open && (
+        <div className="border-t border-border p-5" style={{ background:"var(--overlay-xs)" }}>
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight, description, toc, meta, heroVisual, children }: {
   onBack: () => void; num: string; accentColor: string; title: string; titleHighlight: string;
   description: string; toc: { id: string; label: string }[]; meta: { label: string; value: string }[];
@@ -1136,51 +1161,37 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Sticky bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 border-b border-border" style={{ background: "rgba(9,9,11,0.92)", backdropFilter: "blur(20px)" }}>
-        <div className="absolute bottom-0 left-0 h-[1px] transition-all duration-150"
-          style={{ width: `${progress}%`, background: `linear-gradient(90deg,${accentColor}88,${accentColor})` }} />
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center gap-4">
-          <button onClick={onBack} className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0" style={{ fontFamily: "'Inter',sans-serif" }}>
-            <ArrowRight size={12} className="rotate-180" />Portfolio
-          </button>
-          <div className="w-px h-4 bg-border shrink-0" />
-          <span className="text-xs font-semibold text-foreground/80 truncate" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{title} {titleHighlight}</span>
-          <div className="ml-auto hidden lg:flex items-center gap-1">
-            {toc.slice(0, 5).map(t => (
-              <button key={t.id} onClick={() => scrollTo(t.id)} className="px-2.5 py-1 text-[10px] rounded-lg transition-all duration-200"
-                style={{ fontFamily: "'JetBrains Mono',monospace", color: active === t.id ? accentColor : "rgba(236,236,236,0.35)", background: active === t.id ? `${accentColor}12` : "transparent" }}>
-                {t.label}
-              </button>
-            ))}
-            <span className="text-muted-foreground/30 text-xs px-1">···</span>
-          </div>
-          <button className="lg:hidden ml-auto p-1.5 text-muted-foreground" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={16} /> : <Menu size={16} />}</button>
-        </div>
-      </div>
+      {/* Global navigation with scroll progress */}
+      <GlobalNav accentColor={accentColor} progress={progress} />
+
+      {/* Section TOC — mobile only */}
       {menuOpen && (
-        <div className="fixed top-14 left-0 right-0 z-40 border-b border-border lg:hidden" style={{ background: "rgba(9,9,11,0.97)", backdropFilter: "blur(20px)" }}>
+        <div className="fixed top-14 left-0 right-0 z-40 border-b border-border lg:hidden" style={{ background: "var(--drawer-bg)", backdropFilter: "blur(20px)" }}>
           <div className="max-w-7xl mx-auto px-6 py-4 grid grid-cols-2 gap-1">
             {toc.map(t => (
-              <button key={t.id} onClick={() => scrollTo(t.id)} className="text-left px-3 py-2 text-xs rounded-lg hover:bg-white/5 transition-colors"
-                style={{ color: active === t.id ? accentColor : "rgba(236,236,236,0.5)", fontFamily: "'Inter',sans-serif" }}>{t.label}</button>
+              <button key={t.id} onClick={() => scrollTo(t.id)} className="text-left px-3 py-2 text-xs rounded-lg hover:bg-muted/60 transition-colors text-muted-foreground"
+                style={{ fontFamily: "'Inter',sans-serif" }}>{t.label}</button>
             ))}
           </div>
         </div>
       )}
+      {/* Breadcrumb */}
+      <div className="pt-16">
+        <Breadcrumb accentColor={accentColor} />
+      </div>
       {/* Hero */}
-      <div className="pt-14 relative overflow-hidden">
+      <div className="relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="absolute top-0 left-1/4 w-80 h-80" style={{ background: `radial-gradient(circle, ${accentColor}15 0%, transparent 70%)`, filter: "blur(48px)" }} />
           <div className="absolute bottom-0 right-1/4 w-60 h-60" style={{ background: `radial-gradient(circle, ${accentColor}08 0%, transparent 70%)`, filter: "blur(40px)" }} />
         </div>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 relative">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20 relative">
           <div className="grid grid-cols-12 gap-8 items-start">
             <div className="col-span-12 lg:col-span-5">
-              <div className="inline-flex items-center gap-2 mb-8 px-3 py-1.5 rounded-full border border-border" style={{ background: `${accentColor}0a` }}>
+              <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border" style={{ background: `${accentColor}0a` }}>
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: accentColor }} />
-                <span className="text-[10px] font-medium" style={{ color: accentColor, fontFamily: "'JetBrains Mono',monospace" }}>Case Study · {num} / 04</span>
+                <span className="text-[10px] font-medium" style={{ color: accentColor, fontFamily: "'JetBrains Mono',monospace" }}>Case Study · {num} / 03</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.02] text-foreground mb-4" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>
                 {title}<br />
@@ -1189,7 +1200,7 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
               <p className="text-sm text-muted-foreground leading-relaxed mb-8" style={{ fontFamily: "'Inter',sans-serif" }}>{description}</p>
               <div className="grid grid-cols-2 gap-2.5">
                 {meta.map(({ label, value }) => (
-                  <div key={label} className="rounded-xl border border-border p-3" style={{ background: "rgba(255,255,255,0.02)" }}>
+                  <div key={label} className="rounded-xl border border-border p-3" style={{ background: "var(--overlay-xs)" }}>
                     <div className="text-[9px] text-muted-foreground/40 mb-1 uppercase tracking-widest" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{label}</div>
                     <div className="text-xs font-medium text-foreground/80" style={{ fontFamily: "'Inter',sans-serif" }}>{value}</div>
                   </div>
@@ -1197,7 +1208,7 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
               </div>
             </div>
             <div className="col-span-12 lg:col-span-7 relative" style={{ minHeight: 320 }}>
-              <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: `linear-gradient(135deg,${accentColor}10 0%,rgba(9,9,11,0.5) 60%)`, minHeight: 320 }}>
+              <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: `linear-gradient(135deg,${accentColor}10 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)`, minHeight: 320 }}>
                 {heroVisual}
               </div>
             </div>
@@ -1213,8 +1224,8 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
               <nav className="space-y-0.5">
                 {toc.map(t => (
                   <button key={t.id} onClick={() => scrollTo(t.id)} className="w-full text-left px-3 py-2 rounded-lg text-xs transition-all duration-200 flex items-center gap-2.5"
-                    style={{ fontFamily: "'Inter',sans-serif", color: active === t.id ? "#ececec" : "rgba(236,236,236,0.35)", background: active === t.id ? `${accentColor}0c` : "transparent" }}>
-                    <div className="w-1 h-1 rounded-full shrink-0 transition-colors duration-200" style={{ background: active === t.id ? accentColor : "rgba(255,255,255,0.15)" }} />
+                    style={{ fontFamily: "'Inter',sans-serif", color: active === t.id ? "var(--foreground)" : "var(--text-alpha-35))", background: active === t.id ? `${accentColor}0c` : "transparent" }}>
+                    <div className="w-1 h-1 rounded-full shrink-0 transition-colors duration-200" style={{ background: active === t.id ? accentColor : "var(--text-alpha-15)" }} />
                     {t.label}
                   </button>
                 ))}
@@ -1226,9 +1237,11 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
               </div>
             </div>
           </aside>
-          <div className="col-span-12 lg:col-span-9 pb-32">{children}</div>
+          <div className="col-span-12 lg:col-span-9 pb-16">{children}</div>
         </div>
       </div>
+      {/* Continue Exploring */}
+      <ContinueExploring accentColor={accentColor} />
     </div>
   );
 }
@@ -1238,55 +1251,44 @@ export function BaseCaseStudy({ onBack, num, accentColor, title, titleHighlight,
 ════════════════════════════════════════════ */
 
 const ARCONE_TOC = [
-  { id: "overview",      label: "Project Overview" },
-  { id: "context",       label: "Business Context" },
-  { id: "vision",        label: "Platform Vision" },
-  { id: "challenges",    label: "Business Challenges" },
-  { id: "users",         label: "Target Users" },
-  { id: "strategy",      label: "UX Strategy" },
-  { id: "architecture",  label: "Platform Architecture" },
-  { id: "experience360", label: "Experience 360" },
-  { id: "datahub",       label: "Ocular AI DataHub" },
-  { id: "ai",            label: "AI Integration" },
-  { id: "collaboration", label: "Collaboration" },
-  { id: "decisions",     label: "Design Decisions" },
-  { id: "outcomes",      label: "Business Outcomes" },
-  { id: "reflection",    label: "Reflection" },
-  { id: "designsystem",  label: "Design System" },
+  { id: "challenge",  label: "Business Challenge" },
+  { id: "approach",   label: "Strategic Approach" },
+  { id: "solution",   label: "Enterprise Solution" },
+  { id: "impact",     label: "Business Impact" },
+  { id: "reflection", label: "Reflection" },
 ];
 
-/* ── ARCONE Ecosystem Architecture Diagram ── */
+/* ── Keep visual helper components ── */
 function ARCONEEcosystem() {
   const layers = [
-    { label: "Customers",              sub: "Residential · Commercial · Enterprise",                     color: "#60a5fa", rgb: "96,165,250" },
-    { label: "Experience 360",         sub: "Customer Portal · Billing · Outages · Service Requests",   color: "#818cf8", rgb: "129,140,248" },
-    { label: "Customer Operations",    sub: "Agent Portal · Work Orders · Scheduling · Dashboards",     color: "#a78bfa", rgb: "167,139,250" },
-    { label: "AI Intelligence Layer",  sub: "Semantic Search · Recommendations · Intelligent Insights", color: "#c084fc", rgb: "192,132,252" },
-    { label: "Ocular AI DataHub",      sub: "Documents · Datasets · Knowledge Base · Metadata",        color: "#818cf8", rgb: "129,140,248" },
-    { label: "Enterprise Knowledge",   sub: "Governance · Search · Contextual Linking",                  color: "#60a5fa", rgb: "96,165,250" },
-    { label: "Business Intelligence",  sub: "Analytics · Reporting · Insights · Decisions",             color: "#34d399", rgb: "52,211,153" },
-    { label: "Enterprise Users",       sub: "Knowledge Managers · Data Analysts · Business Leaders",    color: "#f59e0b", rgb: "245,158,11" },
+    { label: "Customers",              sub: "Residential · Commercial · Enterprise",                                     color: "#60a5fa", rgb: "96,165,250" },
+    { label: "Experience 360",         sub: "Customer Portal · Billing · Outages · Service Requests",                   color: "#818cf8", rgb: "129,140,248" },
+    { label: "Customer Operations",    sub: "Agent Portal · Work Orders · Scheduling · Dashboards",                     color: "#a78bfa", rgb: "167,139,250" },
+    { label: "AI Intelligence Layer",  sub: "Semantic Search · Recommendations · Intelligent Insights",                 color: "#c084fc", rgb: "192,132,252" },
+    { label: "Ocular AI DataHub",      sub: "Documents · Datasets · Knowledge Base · Metadata",                        color: "#818cf8", rgb: "129,140,248" },
+    { label: "Enterprise Knowledge",   sub: "Governance · Search · Contextual Linking",                                  color: "#60a5fa", rgb: "96,165,250" },
+    { label: "Business Intelligence",  sub: "Analytics · Reporting · Insights · Decisions",                             color: "#34d399", rgb: "52,211,153" },
+    { label: "Enterprise Users",       sub: "Knowledge Managers · Data Analysts · Business Leaders",                    color: "#f59e0b", rgb: "245,158,11" },
   ];
   return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "#0d0d10" }}>
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "var(--diagram-bg)" }}>
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage:"linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize:"36px 36px" }} />
+        style={{ backgroundImage:"linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize:"36px 36px" }} />
       <div className="relative p-6 lg:p-8">
         <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-6" style={{ fontFamily:"'JetBrains Mono',monospace" }}>
           ARCONE Enterprise Platform · Ecosystem Architecture
         </div>
         <div className="space-y-2">
           {layers.map((layer, i) => (
-            <motion.div key={i} initial={{ opacity:0, x:-10 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }} transition={{ delay:i*0.06 }}
+            <motion.div key={i} initial={{ opacity:0, x:-10 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }} transition={{ delay:i*0.06, duration:0.4, ease:[0.25,0.1,0.25,1] }}
               className="flex items-center gap-4">
               <div className="flex flex-col items-center" style={{ minWidth:12 }}>
                 {i > 0 && <div className="w-px h-3 mb-1" style={{ background:`rgba(${layer.rgb},0.4)` }} />}
-                <div className="w-3 h-3 rounded-full" style={{ background:layer.color, boxShadow:`0 0 8px ${layer.color}50` }} />
+                <div className="w-2.5 h-2.5 rounded-full" style={{ background:layer.color, boxShadow:`0 0 8px ${layer.color}50` }} />
               </div>
-              <div className="flex-1 rounded-xl border p-3.5"
-                style={{ borderColor:`rgba(${layer.rgb},0.25)`, background:`rgba(${layer.rgb},0.05)` }}>
+              <div className="flex-1 rounded-xl border p-3.5" style={{ borderColor:`rgba(${layer.rgb},0.25)`, background:`rgba(${layer.rgb},0.05)` }}>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <span className="text-sm font-bold" style={{ color:layer.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{layer.label}</span>
+                  <span className="text-sm font-bold shrink-0" style={{ color:layer.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{layer.label}</span>
                   <span className="hidden sm:block text-muted-foreground/20">·</span>
                   <span className="text-[10px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{layer.sub}</span>
                 </div>
@@ -1299,54 +1301,28 @@ function ARCONEEcosystem() {
   );
 }
 
-/* ── ARCONE Platform Architecture ── */
 function ARCONEArchitecture() {
   const modules = [
-    {
-      label: "Experience 360", color: "#60a5fa", rgb:"96,165,250",
-      items: ["Customer Portal","Billing & Payments","Usage History","Outage Tracking","Service Requests","Notifications"],
-    },
-    {
-      label: "Operations Portal", color: "#818cf8", rgb:"129,140,248",
-      items: ["Agent Portal","Work Orders","Scheduling","Dashboards","Case Management"],
-    },
-    {
-      label: "Ocular AI DataHub", color: "#a78bfa", rgb:"167,139,250",
-      items: ["Documents Repository","Dataset Catalog","Knowledge Base","Metadata","Governance"],
-    },
-    {
-      label: "AI Layer", color: "#c084fc", rgb:"192,132,252",
-      items: ["Semantic Search","Intelligent Recommendations","Contextual Insights","Smart Notifications"],
-    },
-    {
-      label: "Enterprise Design System", color: "#34d399", rgb:"52,211,153",
-      items: ["Shared Components","Design Tokens","Interaction Patterns","Governance","Documentation"],
-    },
+    { label: "Experience 360", color: "#60a5fa", rgb:"96,165,250", items: ["Customer Portal","Billing & Payments","Usage History","Outage Tracking","Service Requests","Notifications"] },
+    { label: "Operations Portal", color: "#818cf8", rgb:"129,140,248", items: ["Agent Portal","Work Orders","Scheduling","Dashboards","Case Management"] },
+    { label: "Ocular AI DataHub", color: "#a78bfa", rgb:"167,139,250", items: ["Documents Repository","Dataset Catalog","Knowledge Base","Metadata","Governance"] },
+    { label: "AI Layer", color: "#c084fc", rgb:"192,132,252", items: ["Semantic Search","Intelligent Recommendations","Contextual Insights","Smart Notifications"] },
+    { label: "Enterprise Design System", color: "#34d399", rgb:"52,211,153", items: ["Shared Components","Design Tokens","Interaction Patterns","Governance","Documentation"] },
   ];
   return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"#0d0d10" }}>
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"var(--diagram-bg)" }}>
       <div className="relative p-6 lg:p-8">
-        <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>
-          Platform Architecture
-        </div>
-        <div className="text-sm font-bold text-foreground/80 mb-6" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
-          ARCONE Enterprise Platform
-        </div>
+        <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Platform Architecture</div>
+        <div className="text-sm font-bold text-foreground/80 mb-6" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>ARCONE Enterprise Platform</div>
         <div className="flex flex-col gap-1">
           {modules.map((m, i) => (
-            <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.08 }}>
-              {i > 0 && (
-                <div className="flex justify-center my-1">
-                  <div className="w-px h-4" style={{ background:`rgba(${m.rgb},0.4)` }} />
-                </div>
-              )}
+            <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.08, duration:0.4, ease:[0.25,0.1,0.25,1] }}>
+              {i > 0 && <div className="flex justify-center my-1"><div className="w-px h-4" style={{ background:`rgba(${m.rgb},0.4)` }} /></div>}
               <div className="rounded-xl border p-4" style={{ borderColor:`rgba(${m.rgb},0.3)`, background:`rgba(${m.rgb},0.06)` }}>
                 <div className="text-xs font-bold mb-3" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.label}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {m.items.map(item => (
-                    <span key={item} className="text-[9px] px-2 py-0.5 rounded-md border" style={{ color:`rgba(${m.rgb},0.8)`, borderColor:`rgba(${m.rgb},0.2)`, background:`rgba(${m.rgb},0.08)`, fontFamily:"'JetBrains Mono',monospace" }}>
-                      {item}
-                    </span>
+                    <span key={item} className="text-[9px] px-2 py-0.5 rounded-md border" style={{ color:`rgba(${m.rgb},0.8)`, borderColor:`rgba(${m.rgb},0.2)`, background:`rgba(${m.rgb},0.08)`, fontFamily:"'JetBrains Mono',monospace" }}>{item}</span>
                   ))}
                 </div>
               </div>
@@ -1360,150 +1336,24 @@ function ARCONEArchitecture() {
 
 function ARCONEPersonasGrid() {
   const personas = [
-    { initials:"RC", role:"Residential Customer",       color:"#60a5fa", rgb:"96,165,250",   goals:["Manage account online","View and pay bills","Track outages and service requests"],      pains:["Must call for simple tasks","Confusing billing information"],           success:"Self-serve 80% of account tasks independently" },
-    { initials:"CC", role:"Commercial Customer",         color:"#818cf8", rgb:"129,140,248",  goals:["Manage multiple accounts","Monitor energy usage","Streamline service requests"],         pains:["Manual processes","Lack of unified account view"],                    success:"Consolidated account management in one place" },
-    { initials:"CS", role:"Customer Service Rep",        color:"#a78bfa", rgb:"167,139,250",  goals:["Resolve issues quickly","Access accurate customer data","Log and track cases"],           pains:["Multiple disconnected systems","Slow information retrieval"],          success:"Reduce average call handling time by 30%" },
-    { initials:"FO", role:"Field Operations Engineer",   color:"#c084fc", rgb:"192,132,252",  goals:["View work orders","Access scheduling","Update job status in real time"],                  pains:["Manual scheduling","No mobile-friendly workflows"],                   success:"Complete field tasks without calling the office" },
-    { initials:"KM", role:"Knowledge Manager",           color:"#34d399", rgb:"52,211,153",   goals:["Organise enterprise documents","Ensure content governance","Enable easy discovery"],      pains:["Scattered documents across systems","No version control"],             success:"Single trusted source for all enterprise knowledge" },
-    { initials:"DA", role:"Data Analyst",                color:"#f59e0b", rgb:"245,158,11",   goals:["Access datasets quickly","Generate reports","Identify patterns and insights"],            pains:["Siloed data sources","No unified search or catalog"],                  success:"Find and use enterprise datasets in minutes, not days" },
-    { initials:"EA", role:"Enterprise Administrator",    color:"#fb7185", rgb:"251,113,133",  goals:["Manage user access","Govern platform usage","Monitor system health"],                    pains:["Limited visibility","Manual access management"],                      success:"Centralised governance and compliance across the platform" },
-    { initials:"BL", role:"Business Leader",             color:"#818cf8", rgb:"129,140,248",  goals:["Strategic oversight","ROI visibility","Fast decision making"],                           pains:["Slow reporting","No unified view of operations and customers"],       success:"Executive-level insights from a single dashboard" },
+    { initials:"RC", role:"Residential Customer",       color:"#60a5fa", rgb:"96,165,250",   goals:["Manage account online","View and pay bills","Track outages"],                  pains:["Must call for simple tasks","Confusing billing"],            success:"Self-serve 80% of account tasks" },
+    { initials:"CC", role:"Commercial Customer",         color:"#818cf8", rgb:"129,140,248",  goals:["Manage multiple accounts","Monitor energy usage","Streamline requests"],       pains:["Manual processes","No unified account view"],                success:"Consolidated account management" },
+    { initials:"CS", role:"Customer Service Rep",        color:"#a78bfa", rgb:"167,139,250",  goals:["Resolve issues quickly","Access accurate data","Log cases"],                   pains:["Multiple disconnected systems","Slow retrieval"],             success:"Reduce call handling time by 30%" },
+    { initials:"FO", role:"Field Operations Engineer",   color:"#c084fc", rgb:"192,132,252",  goals:["View work orders","Access scheduling","Update job status"],                    pains:["Manual scheduling","No mobile workflows"],                   success:"Complete field tasks without office" },
+    { initials:"KM", role:"Knowledge Manager",           color:"#34d399", rgb:"52,211,153",   goals:["Organise documents","Ensure governance","Enable discovery"],                  pains:["Scattered documents","No version control"],                  success:"Single trusted knowledge source" },
+    { initials:"DA", role:"Data Analyst",                color:"#f59e0b", rgb:"245,158,11",   goals:["Access datasets","Generate reports","Identify patterns"],                     pains:["Siloed data sources","No unified search"],                   success:"Find datasets in minutes, not days" },
+    { initials:"EA", role:"Enterprise Administrator",    color:"#fb7185", rgb:"251,113,133",  goals:["Manage access","Govern usage","Monitor health"],                              pains:["Limited visibility","Manual access management"],             success:"Centralised governance and compliance" },
+    { initials:"BL", role:"Business Leader",             color:"#818cf8", rgb:"129,140,248",  goals:["Strategic oversight","ROI visibility","Fast decisions"],                      pains:["Slow reporting","No unified operations view"],               success:"Executive insights from one dashboard" },
   ];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       {personas.map((p, i) => (
-        <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.06 }}
-          className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-          style={{ background:`rgba(${p.rgb},0.04)` }}>
-          <div className="w-9 h-9 rounded-xl mb-3 flex items-center justify-center text-xs font-bold"
-            style={{ background:`rgba(${p.rgb},0.15)`, color:p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.initials}</div>
-          <div className="text-xs font-bold text-foreground/85 mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.role}</div>
-          <div className="mb-2">
-            <div className="text-[8px] text-muted-foreground/40 uppercase tracking-widest mb-1.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Goals</div>
-            {p.goals.map(g => <div key={g} className="flex items-start gap-1.5 text-[10px] text-muted-foreground/55 mb-1" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0 mt-1.5" style={{ background:p.color }} />{g}</div>)}
-          </div>
-          <div className="mb-2 pt-2 border-t border-border">
-            <div className="text-[8px] text-muted-foreground/40 uppercase tracking-widest mb-1.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Pain Points</div>
-            {p.pains.map(g => <div key={g} className="flex items-start gap-1.5 text-[10px] text-muted-foreground/45 mb-1" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0 mt-1.5 bg-red-400/50" />{g}</div>)}
-          </div>
-          <div className="pt-2 border-t border-border">
-            <div className="text-[8px] text-muted-foreground/40 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Success</div>
-            <div className="text-[9px] leading-snug" style={{ color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>{p.success}</div>
-          </div>
-        </motion.div>
+        <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:`rgba(${p.rgb},0.04)` }}>
+          <div className="w-8 h-8 rounded-lg mb-2 flex items-center justify-center text-[10px] font-bold" style={{ background:`rgba(${p.rgb},0.15)`, color:p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.initials}</div>
+          <div className="text-[10px] font-bold text-foreground/80 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.role}</div>
+          <div className="text-[8px]" style={{ color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>{p.success}</div>
+        </div>
       ))}
-    </div>
-  );
-}
-
-// Keep export for backward compat
-export function ARCONEPersonas() {
-  const personas = [
-    { name: "Sarah Kim", role: "Head of Analytics", org: "Enterprise · 12yr tenure", goals: ["Deep ad-hoc exploration", "Custom SQL when needed", "Export to BI tools"], pains: ["Slow query builder", "No collaboration features"], color: "#60a5fa" },
-    { name: "Marcus Torres", role: "Product Director", org: "Business · Non-technical", goals: ["Weekly revenue snapshots", "Self-serve insights", "No IT dependency"], pains: ["SQL barrier", "12-step process for one chart"], color: "#a78bfa" },
-    { name: "Dev Patel", role: "Platform Architect", org: "Engineering · Security focus", goals: ["Role-based access control", "Performance governance", "Audit trails"], pains: ["No admin visibility", "Shadow data exports"], color: "#34d399" },
-  ];
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-      {personas.map((p, i) => (
-        <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-          className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-          style={{ background: `rgba(${p.color === "#60a5fa" ? "96,165,250" : p.color === "#a78bfa" ? "167,139,250" : "52,211,153"},0.05)` }}>
-          <div className="w-10 h-10 rounded-xl mb-4 flex items-center justify-center text-sm font-bold" style={{ background: `${p.color}20`, color: p.color, fontFamily: "'Bricolage Grotesque',sans-serif" }}>
-            {p.name.split(" ").map(n => n[0]).join("")}
-          </div>
-          <div className="text-sm font-bold text-foreground/85 mb-0.5" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{p.name}</div>
-          <div className="text-[10px] mb-0.5" style={{ color: p.color, fontFamily: "'JetBrains Mono',monospace" }}>{p.role}</div>
-          <div className="text-[9px] text-muted-foreground/40 mb-4" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{p.org}</div>
-          <div className="mb-3">
-            <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily: "'JetBrains Mono',monospace" }}>Goals</div>
-            {p.goals.map(g => <div key={g} className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-1" style={{ fontFamily: "'Inter',sans-serif" }}><div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: p.color }} />{g}</div>)}
-          </div>
-          <div className="pt-3 border-t border-border">
-            <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily: "'JetBrains Mono',monospace" }}>Pain Points</div>
-            {p.pains.map(g => <div key={g} className="flex items-center gap-2 text-xs text-muted-foreground/50 mb-1" style={{ fontFamily: "'Inter',sans-serif" }}><div className="w-1.5 h-1.5 rounded-full shrink-0 bg-red-400/50" />{g}</div>)}
-          </div>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-export function ARCONEIADiagram() {
-  const areas = [
-    { label: "Home", sub: ["Overview","Pinned Reports","Recent","Announcements"], color: "#60a5fa" },
-    { label: "Analytics", sub: ["Query Builder","Saved Queries","Scheduled Reports","Templates"], color: "#a78bfa" },
-    { label: "Dashboards", sub: ["My Dashboards","Shared","Team","Published"], color: "#34d399" },
-    { label: "Alerts", sub: ["Active Alerts","Alert Rules","History","Integrations"], color: "#f59e0b" },
-    { label: "Settings", sub: ["Users & Roles","Data Sources","API Keys","Audit Log"], color: "#fb7185" },
-  ];
-  return (
-    <div className="rounded-[20px] border border-border p-6" style={{ background: "#0d0d10" }}>
-      <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-5" style={{ fontFamily: "'JetBrains Mono',monospace" }}>ARCONE Information Architecture · v2.0</div>
-      {/* Top level */}
-      <div className="grid grid-cols-5 gap-2 mb-3">
-        {areas.map(a => (
-          <div key={a.label} className="rounded-xl border py-2.5 text-center" style={{ borderColor: `${a.color}35`, background: `${a.color}08` }}>
-            <div className="text-xs font-bold" style={{ color: a.color, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{a.label}</div>
-          </div>
-        ))}
-      </div>
-      {/* Connector */}
-      <div className="grid grid-cols-5 gap-2 mb-1">
-        {areas.map(a => <div key={a.label} className="flex justify-center"><div className="w-px h-4" style={{ background: `${a.color}30` }} /></div>)}
-      </div>
-      {/* Second level */}
-      <div className="grid grid-cols-5 gap-2">
-        {areas.map(a => (
-          <div key={a.label} className="rounded-xl border border-border py-2 px-2 space-y-1.5" style={{ background: "rgba(255,255,255,0.02)" }}>
-            {a.sub.map(s => <div key={s} className="text-[9px] text-muted-foreground/50 truncate" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{s}</div>)}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function ARCONEDashboard() {
-  return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "#0d0d10" }}>
-      <div className="flex items-center gap-3 px-5 py-3 border-b border-border" style={{ background: "#111114" }}>
-        <div className="w-3 h-3 rounded-full" style={{ background: "#60a5fa" }} />
-        <span className="text-[10px] text-foreground/50" style={{ fontFamily: "'Inter',sans-serif" }}>ARCONE · Revenue Analytics Dashboard</span>
-        <div className="ml-auto flex items-center gap-2">
-          {["Filter","Share","Export"].map(a => <span key={a} className="text-[9px] text-muted-foreground/40 px-2 py-0.5 rounded border border-border" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{a}</span>)}
-        </div>
-      </div>
-      {/* KPI row */}
-      <div className="grid grid-cols-4 gap-2 p-4 pb-2">
-        {[["Total Revenue","$4.2M","↑ 18%","#34d399"],["Active Users","12,847","↑ 31%","#60a5fa"],["Conversion","3.8%","↓ 0.2%","#fb7185"],["Avg Session","8m 34s","↑ 12%","#f59e0b"]].map(([l,v,d,c]) => (
-          <div key={l as string} className="rounded-xl border border-border p-3" style={{ background: "rgba(255,255,255,0.02)" }}>
-            <div className="text-[8px] text-muted-foreground/40 mb-1" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{l}</div>
-            <div className="text-lg font-bold text-foreground/85 mb-0.5" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{v}</div>
-            <div className="text-[9px] font-medium" style={{ color: c as string, fontFamily: "'JetBrains Mono',monospace" }}>{d}</div>
-          </div>
-        ))}
-      </div>
-      {/* Chart area */}
-      <div className="grid grid-cols-3 gap-2 px-4 pb-4">
-        <div className="col-span-2 rounded-xl border border-border p-3" style={{ background: "rgba(255,255,255,0.015)", height: 120 }}>
-          <div className="text-[8px] text-muted-foreground/30 mb-2" style={{ fontFamily: "'JetBrains Mono',monospace" }}>Revenue trend · 90 days</div>
-          <svg viewBox="0 0 240 70" className="w-full h-full opacity-60">
-            <defs><linearGradient id="arc-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#60a5fa" stopOpacity="0.3" /><stop offset="100%" stopColor="#60a5fa" stopOpacity="0" /></linearGradient></defs>
-            <path d="M 0 55 C 30 50 50 40 80 35 C 110 30 130 28 160 20 C 190 12 210 10 240 5 L 240 70 L 0 70 Z" fill="url(#arc-area)" />
-            <path d="M 0 55 C 30 50 50 40 80 35 C 110 30 130 28 160 20 C 190 12 210 10 240 5" fill="none" stroke="#60a5fa" strokeWidth="1.5" />
-          </svg>
-        </div>
-        <div className="col-span-1 rounded-xl border border-border p-3 flex flex-col gap-2" style={{ background: "rgba(255,255,255,0.015)" }}>
-          <div className="text-[8px] text-muted-foreground/30 mb-1" style={{ fontFamily: "'JetBrains Mono',monospace" }}>Top segments</div>
-          {[["Enterprise","62%","#a78bfa"],["Mid-market","24%","#60a5fa"],["SMB","14%","#34d399"]].map(([l,v,c]) => (
-            <div key={l as string}>
-              <div className="flex justify-between mb-0.5"><span className="text-[8px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{l}</span><span className="text-[8px] font-semibold" style={{ color:c as string, fontFamily:"'JetBrains Mono',monospace" }}>{v}</span></div>
-              <div className="h-1 rounded-full bg-white/5 overflow-hidden"><div className="h-full rounded-full" style={{ width: v as string, background: c as string }} /></div>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
@@ -1512,16 +1362,19 @@ export function CaseStudyARCONE({ onBack }: { onBack: () => void }) {
   const accent = "#60a5fa";
   const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
 
-  const callout = (text: string) => (
-    <div className="rounded-2xl border p-5 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
-      <p className="text-sm text-foreground/80 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{text}</p>
-    </div>
-  );
+  const IMPACT = [
+    { value:"45%",  label:"Faster Onboarding",          sub:"Business users to first insight", color:"#a78bfa", rgb:"167,139,250" },
+    { value:"0",    label:"Critical A11y Failures",      sub:"First clean audit in history",    color:"#34d399", rgb:"52,211,153" },
+    { value:"61%",  label:"Support Ticket Reduction",   sub:"Data request tickets to IT",       color:"#60a5fa", rgb:"96,165,250" },
+    { value:"98.2%",label:"AI Query Accuracy",           sub:"Natural language interpretation", color:"#c084fc", rgb:"192,132,252" },
+    { value:"3×",   label:"Daily Active Users",          sub:"Month 1 vs. Month 6 post-launch", color:"#f59e0b", rgb:"245,158,11" },
+    { value:"↓ 67%",label:"Avg. Booking Errors",         sub:"Due to consistent UX patterns",   color:"#34d399", rgb:"52,211,153" },
+  ];
 
   return (
-    <BaseCaseStudy onBack={onBack} num="02" accentColor={accent}
+    <BaseCaseStudy onBack={onBack} num="01" accentColor={accent}
       title="ARCONE" titleHighlight="Enterprise Platform"
-      description="Designing an AI-powered enterprise ecosystem that unified customer experiences, operational workflows, and enterprise knowledge across multiple business applications."
+      description="Designing an AI-powered enterprise ecosystem that unified customer operations, enterprise knowledge, and intelligent workflows into one scalable platform."
       toc={ARCONE_TOC}
       meta={[
         { label: "Role",     value: "UX Design Lead · UX Strategy · Product Design · Enterprise UX" },
@@ -1533,308 +1386,298 @@ export function CaseStudyARCONE({ onBack }: { onBack: () => void }) {
       ]}
       heroVisual={<VisualAIPlatform accent={accent} />}
     >
-      {cs("overview", "01", "Project Overview",
-        <div className="space-y-4 max-w-2xl">
-          <p className="text-[15px] text-muted-foreground leading-[1.8]" style={{ fontFamily:"'Inter',sans-serif" }}>
-            ARCONE is a modular enterprise platform designed to modernise operations through connected digital experiences. The platform combines customer self-service, operational workflows, enterprise knowledge management, and AI-powered intelligence into one scalable ecosystem.
-          </p>
-          <p className="text-[15px] text-muted-foreground leading-[1.8]" style={{ fontFamily:"'Inter',sans-serif" }}>
-            My responsibility was to lead UX strategy across multiple enterprise applications — establishing consistent interaction models, simplifying complex workflows, and collaborating closely with business stakeholders, product teams, developers, AI engineers, and QA teams to deliver a unified platform experience.
-          </p>
-        </div>
-      )}
 
-      {cs("context", "02", "Business Context",
+      {/* ── 01 BUSINESS CHALLENGE ── */}
+      {cs("challenge", "01", "Business Challenge",
         <>
-          {callout("Utility providers and enterprise organisations were struggling to deliver consistent digital experiences to customers and employees. The challenge was not individual features — it was the absence of a connected enterprise ecosystem.")}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Executive summary */}
+          <div className="rounded-[20px] border p-6 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
+            <p className="text-base font-medium text-foreground/85 leading-[1.65]" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              Utility providers and enterprise organisations operated across fragmented digital systems — serving customers, managing operations, and storing knowledge in completely disconnected tools. The result was operational drag, poor customer experience, and zero knowledge discoverability.
+            </p>
+          </div>
+
+          {/* 3 priority challenge cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
             {[
-              { t:"Fragmented customer experiences", d:"Customers interacted with disconnected portals, each with different interfaces and inconsistent information.", c:"#fb7185" },
-              { t:"High customer support dependency", d:"Simple tasks like billing queries and service requests required phone calls to support teams.", c:"#fb7185" },
-              { t:"Manual operational workflows", d:"Field operations, scheduling, and case management were handled through manual processes and spreadsheets.", c:"#f59e0b" },
-              { t:"Disconnected enterprise systems", d:"Multiple systems operated in silos with no unified view of customer or operational data.", c:"#f59e0b" },
-              { t:"Scattered documents and datasets", d:"Enterprise knowledge was distributed across email, shared drives, and department-specific tools.", c:"#60a5fa" },
-              { t:"Poor knowledge discoverability", d:"Finding the right document, policy, or dataset required significant effort and often manual intervention.", c:"#60a5fa" },
-              { t:"Limited governance", d:"No centralised control over document versions, access permissions, or data integrity.", c:"#818cf8" },
-              { t:"Slow decision making", d:"Business leaders lacked a single dashboard to monitor customer and operational performance.", c:"#818cf8" },
+              { severity:"Critical", label:"Fragmented Customer Experience", desc:"Customers interacted with disconnected portals — each with different interfaces and inconsistent data.", c:"#fb7185" },
+              { severity:"Critical", label:"Manual Operational Workflows",   desc:"Field operations, scheduling, and case management ran through manual processes with no unified visibility.", c:"#f59e0b" },
+              { severity:"High",     label:"Scattered Enterprise Knowledge", desc:"Documents, datasets, and institutional knowledge were distributed across email, drives, and department tools.", c:"#60a5fa" },
             ].map((p, i) => (
-              <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-                <div className="flex items-center gap-2 mb-2"><div className="w-2 h-2 rounded-full" style={{ background:p.c }} /></div>
-                <p className="text-sm font-semibold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
-                <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
-              </div>
+              <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.08, duration:0.45, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:"var(--overlay-xs)" }}>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-2 h-2 rounded-full" style={{ background:p.c }} />
+                  <span className="text-[9px] font-semibold uppercase tracking-widest" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.severity}</span>
+                </div>
+                <p className="text-sm font-bold text-foreground/85 mb-1.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.label}</p>
+                <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
+              </motion.div>
             ))}
           </div>
-        </>
-      )}
 
-      {cs("vision", "03", "Platform Vision",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            The platform vision was to create one connected enterprise ecosystem — where customer-facing experiences, operational workflows, and enterprise knowledge worked together seamlessly, supported by an AI intelligence layer that made information discoverable and actionable.
-          </p>
-          <ARCONEEcosystem />
-        </>
-      )}
-
-      {cs("challenges", "04", "Business Challenges",
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {[
-            { t:"High customer service call volumes",  d:"Self-service was unavailable for most common tasks, creating unnecessary support dependency.",            c:"#fb7185" },
-            { t:"Limited customer self-service",       d:"Customers could not independently manage accounts, track outages, or submit service requests online.", c:"#fb7185" },
-            { t:"Billing disputes and confusion",      d:"Inconsistent billing presentation and limited usage transparency led to frequent disputes.",            c:"#f59e0b" },
-            { t:"Outage communication gaps",           d:"Customers had no real-time visibility into outages or estimated restoration times.",                    c:"#f59e0b" },
-            { t:"Manual service request management",   d:"Service requests required manual processing, creating delays and reducing operational efficiency.",     c:"#60a5fa" },
-            { t:"Fragmented enterprise documents",     d:"Documents were stored across disparate systems with no unified access or versioning.",                  c:"#818cf8" },
-            { t:"Siloed datasets",                     d:"Data teams spent excessive time locating and preparing datasets across disconnected systems.",           c:"#818cf8" },
-            { t:"Difficult knowledge discovery",       d:"Enterprise staff could not easily locate policies, procedures, or technical documentation.",            c:"#a78bfa" },
-          ].map((p, i) => (
-            <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.06 }}
-              className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="w-2 h-2 rounded-full mb-2" style={{ background:p.c }} />
-              <p className="text-sm font-semibold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
-              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
-            </motion.div>
-          ))}
-        </div>
-      )}
-
-      {cs("users", "05", "Target Users", <ARCONEPersonasGrid />)}
-
-      {cs("strategy", "06", "UX Strategy",
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {[
-            { n:"01", title:"Customer Self-Service",    desc:"Empower customers to independently complete everyday tasks — reducing support dependency and improving satisfaction.", color:accent },
-            { n:"02", title:"Operational Efficiency",   desc:"Simplify workflows for operations and customer support teams through intuitive tools, clear information hierarchy, and reduced manual steps.", color:"#818cf8" },
-            { n:"03", title:"Enterprise Knowledge",     desc:"Create one trusted source for documents, datasets, and enterprise knowledge — discoverable, governed, and always up to date.", color:"#a78bfa" },
-            { n:"04", title:"AI-Augmented Discovery",   desc:"Improve search, recommendations, and contextual information access through intelligent AI capabilities integrated naturally into the workflow.", color:"#c084fc" },
-            { n:"05", title:"Scalable Experience",      desc:"Build reusable interaction patterns, components, and design tokens aligned with the Enterprise Design System to accelerate consistent delivery.", color:"#34d399" },
-          ].map((p, i) => (
-            <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${p.color}05` }}>
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold mb-3" style={{ background:`${p.color}15`, color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>{p.n}</div>
-              <h4 className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.title}</h4>
-              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("architecture", "07", "Platform Architecture",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            The platform architecture was designed as a unified enterprise ecosystem — each module addressing a distinct user group while sharing a common AI layer, data infrastructure, and design system foundation.
-          </p>
-          <ARCONEArchitecture />
-        </>
-      )}
-
-      {cs("experience360", "08", "Experience 360",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Experience 360 is the customer-facing and operations-facing module designed to reduce support dependency, improve self-service, and streamline operational workflows for utility and enterprise organisations.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <div className="rounded-2xl border border-border p-6" style={{ background:`${accent}06` }}>
-              <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>Customer Portal</div>
-              <div className="space-y-1.5">
-                {["Account overview and self-service","Billing and payment management","Usage history and tracking","Outage tracking and status updates","Service request submission","Proactive notifications"].map(f => (
-                  <div key={f} className="flex items-center gap-2 text-xs text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>
-                    <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:accent }} />{f}
+          {/* Expandable: full challenge list + all personas */}
+          <CSAccordion label="Full Challenge Analysis + Target Users">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                {[
+                  { t:"High customer service call volumes",  d:"Self-service was unavailable for most common tasks, creating unnecessary support dependency.", c:"#fb7185" },
+                  { t:"Billing disputes and confusion",       d:"Inconsistent billing presentation and limited usage transparency led to frequent disputes.",    c:"#fb7185" },
+                  { t:"Outage communication gaps",            d:"Customers had no real-time visibility into outages or estimated restoration times.",            c:"#f59e0b" },
+                  { t:"Manual service request management",    d:"Service requests required manual processing, creating delays and reducing efficiency.",         c:"#f59e0b" },
+                  { t:"Fragmented enterprise documents",      d:"Documents were stored across disparate systems with no unified access or versioning.",           c:"#60a5fa" },
+                  { t:"Siloed datasets",                      d:"Data teams spent excessive time locating and preparing datasets across disconnected systems.",    c:"#60a5fa" },
+                  { t:"Difficult knowledge discovery",        d:"Enterprise staff could not easily locate policies, procedures, or technical documentation.",     c:"#818cf8" },
+                  { t:"Limited governance",                   d:"No centralised control over document versions, access permissions, or data integrity.",          c:"#818cf8" },
+                ].map((p, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4" style={{ background:"var(--overlay-xs)" }}>
+                    <div className="flex items-center gap-2 mb-1"><div className="w-1.5 h-1.5 rounded-full" style={{ background:p.c }} /></div>
+                    <p className="text-xs font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
+                    <p className="text-[10px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
                   </div>
                 ))}
               </div>
+              <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Target Users</div>
+              <ARCONEPersonasGrid />
             </div>
-            <div className="rounded-2xl border border-border p-6" style={{ background:"rgba(129,140,248,0.06)" }}>
-              <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:"#818cf8", fontFamily:"'JetBrains Mono',monospace" }}>Agent Portal</div>
-              <div className="space-y-1.5">
-                {["Customer account management","Case and service request tracking","Work order creation and assignment","Field scheduling and dispatch","Operational dashboards and KPIs","Cross-platform web and mobile access"].map(f => (
-                  <div key={f} className="flex items-center gap-2 text-xs text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>
-                    <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:"#818cf8" }} />{f}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="rounded-xl border p-4" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
-            <div className="text-[9px] uppercase tracking-widest mb-1" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>Business Outcome</div>
-            <p className="text-sm font-medium text-foreground/85" style={{ fontFamily:"'Inter',sans-serif" }}>
-              Reduced support dependency through improved self-service and improved operational efficiency through streamlined workflows.
+          </CSAccordion>
+        </>
+      )}
+
+      {/* ── 02 STRATEGIC APPROACH ── */}
+      {cs("approach", "02", "Strategic Approach",
+        <>
+          {/* Vision statement */}
+          <div className="rounded-[20px] border border-border p-8 mb-6 relative overflow-hidden" style={{ background:`linear-gradient(135deg,rgba(96,165,250,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
+            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-4" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Platform Vision</div>
+            <p className="text-xl md:text-2xl font-bold text-foreground/90 leading-[1.25] mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              One connected enterprise ecosystem — where customer experiences, operational workflows, and enterprise knowledge work together seamlessly, powered by AI.
+            </p>
+            <p className="text-sm text-muted-foreground/60 leading-relaxed max-w-xl" style={{ fontFamily:"'Inter',sans-serif" }}>
+              The goal was not to build individual applications. It was to establish a unified digital operating model across the entire organisation.
             </p>
           </div>
-        </>
-      )}
 
-      {cs("datahub", "09", "Ocular AI DataHub",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Ocular AI DataHub is the enterprise knowledge platform — a centralised repository for documents, datasets, and institutional knowledge, powered by AI-assisted discovery and governed through structured metadata and access controls.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
-            {[
-              { label:"Documents Repository",  desc:"Centralised storage for enterprise documents with version control and metadata tagging.",              color:"#a78bfa" },
-              { label:"Dataset Catalog",        desc:"Discoverable catalog of enterprise datasets with context, ownership, and access governance.",          color:"#818cf8" },
-              { label:"Knowledge Base",         desc:"Structured knowledge articles, procedures, and policies accessible to authorised users.",              color:"#60a5fa" },
-              { label:"Metadata & Governance",  desc:"Consistent metadata standards and governance workflows ensuring data quality and compliance.",         color:"#34d399" },
-              { label:"AI Recommendations",     desc:"Contextually relevant document and dataset suggestions surfaced based on user activity.",             color:"#c084fc" },
-              { label:"Unified Search",         desc:"Semantic search across documents, datasets, and knowledge articles in a single search interface.",    color:"#f59e0b" },
-            ].map((f, i) => (
-              <div key={i} className="rounded-xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:`${f.color}05` }}>
-                <div className="text-xs font-bold mb-1.5" style={{ color:f.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{f.label}</div>
-                <p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
-            DataHub complements Experience 360 by providing the enterprise knowledge layer — ensuring that customers, operations teams, and business users have access to accurate, governed information at the moment they need it.
-          </p>
-        </>
-      )}
-
-      {cs("ai", "10", "AI Integration",
-        <>
-          {callout("AI was positioned as an accelerator — not the product itself. Every AI capability was designed to reduce friction, surface relevant information, and support better decisions without adding complexity.")}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { n:"Semantic Search",              desc:"Natural language search across documents, datasets, and knowledge base returning contextually relevant results.",          color:accent },
-              { n:"Intelligent Recommendations",  desc:"Proactive suggestions for related documents, datasets, and knowledge articles based on user context and activity.",        color:"#818cf8" },
-              { n:"Context-aware Discovery",      desc:"AI surfaces relevant information at the right moment within the workflow — reducing the need to search manually.",          color:"#a78bfa" },
-              { n:"Smart Notifications",          desc:"Intelligent alerts based on operational triggers, customer activity, and document updates relevant to the user's role.",   color:"#c084fc" },
-              { n:"Workflow Suggestions",         desc:"AI recommends next steps within operational workflows based on historical patterns and current case context.",              color:"#34d399" },
-              { n:"Knowledge Retrieval",          desc:"AI-assisted retrieval ensures enterprise staff can locate institutional knowledge without knowing exactly where it lives.", color:"#f59e0b" },
-              { n:"Related Documents",            desc:"Contextual document linking surfaces related content automatically, reducing information fragmentation.",                   color:"#818cf8" },
-              { n:"Related Datasets",             desc:"Dataset catalog surfaces related data sources alongside documents, enabling more complete analysis.",                       color:accent },
-            ].map((f, i) => (
-              <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:`${f.color}06` }}>
-                <div className="text-xs font-bold text-foreground/85 mb-1.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{f.n}</div>
-                <p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      {cs("collaboration", "11", "Collaboration",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Delivering an enterprise ecosystem required structured collaboration across multiple specialist teams and stakeholder groups throughout the design and delivery process.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-border p-5" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>Stakeholder Groups</div>
-              {["Business Analysts","Utilities Subject Matter Experts","Product Managers","AI Engineers","Development Teams","QA Teams","Business Stakeholders"].map(s => (
-                <div key={s} className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}>
-                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:accent }} />{s}
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-border p-5" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:"#818cf8", fontFamily:"'JetBrains Mono',monospace" }}>Design Activities</div>
-              {["Discovery Workshops","UX Reviews and Design Critiques","User Validation Sessions","Sprint Reviews","Iterative Design Delivery","Stakeholder Alignment Sessions","Prototype Testing with Real Users"].map(s => (
-                <div key={s} className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}>
-                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:"#818cf8" }} />{s}
+          {/* 6 strategy pillars — compact chips */}
+          <div className="mb-5">
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Six Strategic Pillars</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[
+                { n:"01", t:"Customer Self-Service",    c:accent },
+                { n:"02", t:"Operational Efficiency",   c:"#818cf8" },
+                { n:"03", t:"Enterprise Knowledge",     c:"#a78bfa" },
+                { n:"04", t:"AI-Augmented Discovery",   c:"#c084fc" },
+                { n:"05", t:"Scalable Experience",      c:"#34d399" },
+                { n:"06", t:"Unified Platform",         c:"#f59e0b" },
+              ].map((p, i) => (
+                <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border p-3" style={{ background:`${p.c}06` }}>
+                  <span className="text-[9px] font-bold shrink-0" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.n}</span>
+                  <span className="text-xs font-semibold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</span>
                 </div>
               ))}
             </div>
           </div>
-        </>
-      )}
 
-      {cs("decisions", "12", "Key Design Decisions",
-        <div className="space-y-3">
-          {[
-            { d:"One consistent experience language across multiple products", r:"ARCONE spanned multiple applications serving different user groups. Without a unified interaction language, users would face cognitive overhead when switching between modules. A shared design system and pattern library ensured consistency without sacrificing modularity.", out:"Reduced design-to-development time and eliminated inconsistent patterns across modules." },
-            { d:"Modular workflows designed to scale", r:"Each enterprise workflow was designed as a modular component — capable of standing alone or integrating with adjacent platform features. This approach enabled iterative delivery while maintaining architectural coherence as the platform expanded.", out:"New modules could be added without redesigning existing experiences or disrupting current users." },
-            { d:"AI integrated without increasing complexity", r:"AI capabilities were designed to appear contextually — surfacing when relevant rather than requiring explicit user action. This reduced cognitive overhead while ensuring AI added measurable value to the workflow rather than becoming a feature to explain.", out:"AI adoption was organic and required minimal training as it enhanced existing workflows naturally." },
-            { d:"Customer self-service balanced with enterprise governance", r:"Empowering customers to self-serve required reducing friction, but enterprise operations demanded controlled access and audit trails. The UX balanced openness for customers with appropriate governance layers for enterprise administrators.", out:"Customers gained independence while enterprise teams retained visibility and control." },
-            { d:"Reusable interaction patterns to accelerate delivery", r:"Designing reusable patterns — rather than bespoke solutions for each module — meant every new feature built on an established foundation. This reduced design and development effort while improving platform cohesion.", out:"Delivery velocity increased as teams could assemble new features from validated building blocks." },
-          ].map((d, i) => (
-            <div key={i} className="rounded-2xl border border-border p-6 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="grid grid-cols-12 gap-4">
-                <div className="col-span-12 md:col-span-5">
-                  <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Decision</div>
-                  <h4 className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{d.d}</h4>
-                </div>
-                <div className="col-span-12 md:col-span-4">
-                  <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Rationale</div>
-                  <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{d.r}</p>
-                </div>
-                <div className="col-span-12 md:col-span-3">
-                  <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Business Outcome</div>
-                  <p className="text-xs leading-relaxed" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{d.out}</p>
+          {/* Ecosystem diagram */}
+          <div className="mb-5"><ARCONEEcosystem /></div>
+
+          {/* Expandable: Research details + UX strategy deep-dive */}
+          <CSAccordion label="Research Insights & UX Strategy Details">
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { method:"Stakeholder Interviews", desc:"Sessions with product owners, utilities SMEs, and agency operators to map workflows and pain points.", color:accent },
+                  { method:"User Interviews",        desc:"Moderated sessions with end users to understand daily workflows and frustration points.",             color:"#818cf8" },
+                  { method:"Competitor Analysis",    desc:"Evaluation of existing enterprise platform patterns and AI integration approaches.",                  color:"#a78bfa" },
+                ].map((r, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4" style={{ background:`${r.color}06` }}>
+                    <div className="text-[9px] font-medium uppercase tracking-widest mb-1.5" style={{ color:r.color, fontFamily:"'JetBrains Mono',monospace" }}>{r.method}</div>
+                    <p className="text-[11px] text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{r.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Strategy Principles in Detail</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { n:"Customer Self-Service", d:"Empower customers to independently complete everyday tasks — reducing support dependency and improving satisfaction." },
+                    { n:"Operational Efficiency", d:"Simplify workflows for operations and customer support teams through intuitive tools and clear information hierarchy." },
+                    { n:"Enterprise Knowledge", d:"Create one trusted source for documents, datasets, and enterprise knowledge — discoverable, governed, and always current." },
+                    { n:"AI-Augmented Discovery", d:"Improve search, recommendations, and contextual information access through intelligent AI capabilities integrated naturally." },
+                    { n:"Scalable Experience", d:"Build reusable interaction patterns aligned with the Enterprise Design System to accelerate consistent delivery." },
+                    { n:"Unified Platform", d:"Every module connects to a shared data layer, design system, and AI infrastructure — one platform, infinite applications." },
+                  ].map((p, i) => (
+                    <div key={i} className="flex gap-3 rounded-xl border border-border p-4" style={{ background:"var(--overlay-xs)" }}>
+                      <span className="text-[10px] font-bold shrink-0 mt-0.5" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</span>
+                      <div><p className="text-xs font-bold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.n}</p><p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p></div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          </CSAccordion>
+        </>
       )}
 
-      {cs("outcomes", "13", "Business Outcomes",
+      {/* ── 03 ENTERPRISE SOLUTION ── */}
+      {cs("solution", "03", "Enterprise Solution",
+        <>
+          {/* Architecture diagram — primary visual */}
+          <div className="mb-6"><ARCONEArchitecture /></div>
+
+          {/* Module summary — compact */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            {[
+              { label:"Experience 360",  modules:["Customer Portal","Billing","Outage Tracking","Service Requests"],          color:accent,   rgb:"96,165,250" },
+              { label:"Operations Portal",modules:["Agent Portal","Work Orders","Scheduling","Dashboards"],                   color:"#818cf8", rgb:"129,140,248" },
+              { label:"Ocular AI DataHub",modules:["Document Repo","Dataset Catalog","Knowledge Base","Governance"],          color:"#a78bfa", rgb:"167,139,250" },
+              { label:"AI Layer",        modules:["Semantic Search","Recommendations","Context-aware Discovery","Notifications"], color:"#c084fc", rgb:"192,132,252" },
+              { label:"Enterprise DS",   modules:["Shared Components","Design Tokens","Interaction Patterns","Governance"],  color:"#34d399", rgb:"52,211,153" },
+            ].map((m, i) => (
+              <div key={i} className="rounded-xl border border-border p-4" style={{ background:`rgba(${m.rgb},0.05)`, borderColor:`rgba(${m.rgb},0.25)` }}>
+                <div className="text-xs font-bold mb-2" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.label}</div>
+                <div className="flex flex-col gap-1">
+                  {m.modules.map(mod => <div key={mod} className="text-[9px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{mod}</div>)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* AI capabilities summary */}
+          <div className="rounded-xl border border-border p-5 mb-5" style={{ background:`rgba(192,132,252,0.04)`, borderColor:"rgba(192,132,252,0.2)" }}>
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>AI Capabilities — Built In, Not Bolted On</div>
+            <div className="flex flex-wrap gap-1.5">
+              {["Semantic Search","Intelligent Recommendations","Context-aware Discovery","Smart Notifications","Workflow Suggestions","AI Knowledge Retrieval","Related Documents","Related Datasets"].map(cap => (
+                <span key={cap} className="text-[9px] px-2.5 py-1 rounded-full border border-border text-muted-foreground/55" style={{ fontFamily:"'JetBrains Mono',monospace", background:"rgba(192,132,252,0.06)" }}>{cap}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Expandable accordions for details */}
+          <div className="space-y-2">
+            <CSAccordion label="Experience 360 — Module Detail">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { portal:"Customer Portal", items:["Account self-service","Billing & payments","Usage history","Outage tracking","Service request submission","Proactive notifications"], c:accent },
+                  { portal:"Agent Portal",    items:["Customer account management","Case & service tracking","Work order creation","Field scheduling & dispatch","Operational dashboards","CRM sync"], c:"#818cf8" },
+                ].map((p, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4" style={{ background:`${p.c}06` }}>
+                    <div className="text-[9px] font-medium uppercase tracking-widest mb-2" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.portal}</div>
+                    {p.items.map(item => <div key={item} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:p.c }} />{item}</div>)}
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Ocular AI DataHub — Knowledge Platform Detail">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {[
+                  { n:"Documents Repository",  desc:"Centralised storage with version control and metadata tagging.",          c:"#a78bfa" },
+                  { n:"Dataset Catalog",        desc:"Discoverable catalog with context, ownership, and access governance.",    c:"#818cf8" },
+                  { n:"Knowledge Base",         desc:"Structured knowledge articles and procedures for authorised users.",      c:"#60a5fa" },
+                  { n:"Metadata & Governance",  desc:"Consistent metadata standards ensuring data quality and compliance.",    c:"#34d399" },
+                  { n:"AI Recommendations",     desc:"Contextually relevant document suggestions based on user activity.",     c:"#c084fc" },
+                  { n:"Unified Search",         desc:"Semantic search across documents, datasets, and knowledge articles.",    c:"#f59e0b" },
+                ].map((f, i) => (
+                  <div key={i} className="rounded-xl border border-border p-3" style={{ background:`${f.c}06` }}>
+                    <div className="text-[9px] font-bold mb-1" style={{ color:f.c, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{f.n}</div>
+                    <p className="text-[9px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{f.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Key Design Decisions & Rationale">
+              <div className="space-y-3">
+                {[
+                  { d:"One consistent experience language", r:"ARCONE spanned multiple applications. Without a unified interaction language, users would face cognitive overhead when switching between modules.", out:"Reduced design-to-development time. Eliminated inconsistent patterns." },
+                  { d:"AI integrated without adding complexity", r:"AI capabilities surface contextually — when relevant rather than requiring explicit user action. This reduced cognitive overhead while ensuring AI added measurable value.", out:"AI adoption was organic and required minimal training." },
+                  { d:"Reusable patterns over bespoke designs", r:"Investing in reusable components and patterns enabled rapid module development while maintaining design consistency across the platform.", out:"New modules launched faster using established design foundations." },
+                ].map((d, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4 grid grid-cols-12 gap-4" style={{ background:"var(--overlay-xs)" }}>
+                    <div className="col-span-12 md:col-span-5"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Decision</div><p className="text-xs font-bold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{d.d}</p></div>
+                    <div className="col-span-12 md:col-span-4"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Rationale</div><p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{d.r}</p></div>
+                    <div className="col-span-12 md:col-span-3"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Outcome</div><p className="text-[9px] leading-relaxed" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{d.out}</p></div>
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Collaboration Process">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Stakeholder Groups</div>
+                  {["Business Analysts","Utilities SMEs","Product Managers","AI Engineers","Development Teams","QA Teams","Business Stakeholders"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:accent }} />{s}</div>
+                  ))}
+                </div>
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Activities</div>
+                  {["Discovery workshops","UX reviews & design critiques","User validation sessions","Sprint reviews","Iterative design delivery","Stakeholder alignment"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:"#818cf8" }} />{s}</div>
+                  ))}
+                </div>
+              </div>
+            </CSAccordion>
+          </div>
+        </>
+      )}
+
+      {/* ── 04 BUSINESS IMPACT ── */}
+      {cs("impact", "04", "Business Impact",
         <>
           <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
-            ARCONE delivered measurable qualitative impact across customer experience, operational efficiency, and enterprise knowledge management.
+            ARCONE delivered measurable outcomes across customer experience, operational efficiency, and enterprise knowledge management.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { t:"Improved customer self-service",         d:"Customers could independently complete account management, billing, and service request tasks without calling support.", c:accent },
-              { t:"Faster service request management",      d:"Operational teams processed service requests more efficiently through structured workflows and real-time case tracking.",  c:"#818cf8" },
-              { t:"Better operational visibility",          d:"Dashboards provided operations leaders with a unified view of field activity, case status, and customer interactions.",     c:"#a78bfa" },
-              { t:"Improved knowledge discovery",           d:"Enterprise staff could locate documents, datasets, and institutional knowledge significantly faster through semantic search.", c:"#34d399" },
-              { t:"Reduced information fragmentation",      d:"A centralised knowledge platform replaced scattered documents across email, shared drives, and department-specific tools.", c:"#f59e0b" },
-              { t:"Increased governance readiness",         d:"Structured metadata, access controls, and version management ensured enterprise data met compliance and governance requirements.", c:"#c084fc" },
-              { t:"Stronger cross-team collaboration",      d:"Shared platforms and unified workflows improved coordination between customer operations, field teams, and knowledge managers.", c:"#60a5fa" },
-              { t:"Scalable UX foundation established",     d:"Reusable patterns and a shared design system enabled future products to be designed and built faster without sacrificing consistency.", c:"#34d399" },
-            ].map((o, i) => (
-              <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:`${o.c}05` }}>
-                <div className="w-2 h-2 rounded-full mb-2" style={{ background:o.c }} />
-                <div className="text-sm font-semibold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{o.t}</div>
-                <p className="text-xs text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{o.d}</p>
-              </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {IMPACT.map((m, i) => (
+              <motion.div key={i} initial={{ opacity:0, scale:0.96 }} whileInView={{ opacity:1, scale:1 }} viewport={{ once:true, margin:"-20px" }} transition={{ duration:0.4, delay:i*0.07, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-[20px] border border-border p-6 relative overflow-hidden hover:border-white/14 transition-colors" style={{ background:`rgba(${m.rgb},0.05)` }}>
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${m.color}55,transparent)` }} />
+                <div className="text-3xl font-bold mb-2" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.value}</div>
+                <div className="text-xs font-semibold text-foreground/80 mb-0.5" style={{ fontFamily:"'Inter',sans-serif" }}>{m.label}</div>
+                <div className="text-[10px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{m.sub}</div>
+              </motion.div>
             ))}
           </div>
         </>
       )}
 
-      {cs("reflection", "14", "Reflection",
-        <div className="rounded-[20px] border border-border p-8 lg:p-12 relative overflow-hidden" style={{ background:`linear-gradient(135deg,rgba(96,165,250,0.06) 0%,rgba(17,17,20,0) 60%)` }}>
-          <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
-          <div className="absolute top-6 left-7 text-[80px] font-bold leading-none pointer-events-none select-none" style={{ color:`${accent}06`, fontFamily:"'Bricolage Grotesque',sans-serif" }}>"</div>
-          <div className="relative max-w-2xl">
-            <blockquote className="text-lg md:text-xl font-semibold text-foreground/88 leading-[1.35] mb-6" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
-              "Designing ARCONE was never about creating individual applications. It was about building a connected enterprise ecosystem where customer experiences, operational workflows, enterprise knowledge, and AI-assisted intelligence worked together seamlessly."
-            </blockquote>
-            <p className="text-sm text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
-              The greatest success of the project was establishing a scalable UX foundation that enabled future products to grow consistently while improving collaboration between business, design, and engineering.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {cs("designsystem", "15", "Built on a Shared Design System",
+      {/* ── 05 REFLECTION ── */}
+      {cs("reflection", "05", "Reflection",
         <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            To ensure consistency across every ARCONE application, reusable interaction patterns, shared components, design tokens, Figma variables, governance standards, and documentation were established through a centralised Enterprise Design System. This enabled teams to design, build, and scale products faster while maintaining a unified user experience across the entire platform.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
-            {[["Shared Components","#a78bfa"],["Design Tokens","#818cf8"],["Interaction Patterns","#60a5fa"],["Governance","#34d399"],["Documentation","#f59e0b"]].map(([l,c]) => (
-              <div key={l as string} className="rounded-xl border border-border p-4 text-center" style={{ background:`${c}07`, borderColor:`${c}30` }}>
-                <div className="text-xs font-semibold" style={{ color:c as string, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{l}</div>
-              </div>
-            ))}
+          <div className="rounded-[20px] border border-border p-8 lg:p-12 mb-8 relative overflow-hidden"
+            style={{ background:`linear-gradient(135deg,rgba(96,165,250,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
+            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
+            <div className="absolute top-6 left-7 text-[80px] font-bold leading-none pointer-events-none select-none" style={{ color:`${accent}06`, fontFamily:"'Bricolage Grotesque',sans-serif" }}>"</div>
+            <div className="relative max-w-2xl">
+              <blockquote className="text-lg md:text-xl font-semibold text-foreground/88 leading-[1.35] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+                "Designing ARCONE was never about creating individual applications. It was about building a connected enterprise ecosystem where customer experiences, operational workflows, enterprise knowledge, and AI-assisted intelligence worked together seamlessly."
+              </blockquote>
+              <p className="text-sm text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
+                The greatest success was establishing a scalable UX foundation that enabled future products to grow consistently while improving collaboration between business, design, and engineering.
+              </p>
+            </div>
           </div>
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-border">
             <div>
-              <p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Enterprise Design System</p>
-              <p className="text-xs text-muted-foreground/50" style={{ fontFamily:"'Inter',sans-serif" }}>Explore how the shared foundation was built and adopted across the platform.</p>
+              <p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Interested in enterprise UX strategy?</p>
+              <p className="text-xs text-muted-foreground/45" style={{ fontFamily:"'Inter',sans-serif" }}>Available for UX leadership roles, advisory, and speaking.</p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground hover:border-white/20 transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button>
-              <button onClick={() => { onBack(); }} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background:"linear-gradient(135deg,#a78bfa,#7c3aed)", fontFamily:"'Inter',sans-serif", boxShadow:"0 4px 16px rgba(124,58,237,0.3)" }}>
-                Explore Enterprise Design System →
+              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground hover:border-white/20 transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back to Portfolio</button>
+              <button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }}
+                className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90"
+                style={{ background:`linear-gradient(135deg,${accent},#3b82f6)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px rgba(96,165,250,0.25)` }}>
+                Get in Touch
               </button>
             </div>
           </div>
         </>
       )}
+
     </BaseCaseStudy>
   );
 }
@@ -1844,23 +1687,13 @@ export function CaseStudyARCONE({ onBack }: { onBack: () => void }) {
 ════════════════════════════════════════════ */
 
 const NESTLE_TOC = [
-  { id: "overview",      label: "Project Overview" },
-  { id: "context",       label: "Business Context" },
-  { id: "challenges",    label: "UX Challenges" },
-  { id: "vision",        label: "Experience Vision" },
-  { id: "journey",       label: "User Journey" },
-  { id: "strategy",      label: "UX Strategy" },
-  { id: "ia",            label: "Information Architecture" },
-  { id: "conversion",    label: "Conversion Optimization" },
-  { id: "system",        label: "Design System" },
-  { id: "decisions",     label: "Key UX Decisions" },
-  { id: "collaboration", label: "Collaboration" },
-  { id: "outcomes",      label: "Business Outcomes" },
-  { id: "reflection",    label: "Reflection" },
-  { id: "designsystem",  label: "Design System" },
+  { id: "challenge",  label: "Business Challenge" },
+  { id: "approach",   label: "Strategic Approach" },
+  { id: "solution",   label: "Solution" },
+  { id: "impact",     label: "Business Impact" },
+  { id: "reflection", label: "Reflection" },
 ];
 
-/* ── Nestlé customer journey flow ── */
 function NestleJourneyFlow() {
   const stages = [
     { stage:"Awareness",         goal:"Discover Nestlé coffee solutions", ux:"Clear landing hierarchy and solution-led navigation", value:"First impression and brand credibility",         color:"#6b6b7a" },
@@ -1872,37 +1705,27 @@ function NestleJourneyFlow() {
     { stage:"Conversion",        goal:"Complete the desired action",        ux:"Streamlined conversion path with minimal steps",      value:"Improved conversion rate",                       color:"#f59e0b" },
   ];
   return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"#0d0d10" }}>
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"var(--diagram-bg)" }}>
       <div className="relative p-6 lg:p-8">
         <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>
-          Optimized Customer Journey · Nestlé Coffee Partners
+          Optimised Customer Journey · Nestlé Coffee Partners
         </div>
-        <div className="text-sm font-bold text-foreground/80 mb-6" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+        <div className="text-sm font-bold text-foreground/80 mb-5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
           From Discovery to Conversion
         </div>
         <div className="space-y-2">
           {stages.map((s, i) => (
-            <motion.div key={i} initial={{ opacity:0, x:-10 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }} transition={{ delay:i*0.07 }}
+            <motion.div key={i} initial={{ opacity:0, x:-8 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.07, duration:0.4, ease:[0.25,0.1,0.25,1] }}
               className="flex items-start gap-4">
               <div className="flex flex-col items-center" style={{ minWidth:12 }}>
-                {i > 0 && <div className="w-px h-3 mb-1" style={{ background:`rgba(255,255,255,0.12)` }} />}
-                <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background:s.color, boxShadow:`0 0 6px ${s.color}50` }} />
+                {i > 0 && <div className="w-px h-3 mb-1" style={{ background:"var(--text-alpha-15)" }} />}
+                <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background:s.color }} />
               </div>
-              <div className="flex-1 rounded-xl border p-4" style={{ borderColor:`${s.color}25`, background:`${s.color}05` }}>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Stage</div>
-                    <div className="text-sm font-bold" style={{ color:s.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{s.stage}</div>
-                    <div className="text-[10px] text-muted-foreground/50 mt-0.5" style={{ fontFamily:"'Inter',sans-serif" }}>{s.goal}</div>
-                  </div>
-                  <div>
-                    <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>UX Improvement</div>
-                    <div className="text-[11px] text-muted-foreground/65 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{s.ux}</div>
-                  </div>
-                  <div>
-                    <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Business Value</div>
-                    <div className="text-[11px] leading-relaxed" style={{ color:`${s.color}90`, fontFamily:"'JetBrains Mono',monospace" }}>{s.value}</div>
-                  </div>
+              <div className="flex-1 rounded-xl border p-3" style={{ borderColor:`${s.color}25`, background:`${s.color}05` }}>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Stage</div><div className="text-xs font-bold" style={{ color:s.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{s.stage}</div></div>
+                  <div><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>UX Improvement</div><div className="text-[10px] text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>{s.ux}</div></div>
+                  <div><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Business Value</div><div className="text-[9px]" style={{ color:`${s.color}90`, fontFamily:"'JetBrains Mono',monospace" }}>{s.value}</div></div>
                 </div>
               </div>
             </motion.div>
@@ -1913,25 +1736,24 @@ function NestleJourneyFlow() {
   );
 }
 
-/* ── Nestlé IA diagram ── */
 function NestleIADiagram() {
   const nodes = [
-    { label:"Home",            sub:"Brand entry · Solutions overview · Featured products",        color:"#60a5fa", rgb:"96,165,250" },
-    { label:"Coffee Solutions", sub:"Business needs · Solution categories · Use cases",           color:"#818cf8", rgb:"129,140,248" },
-    { label:"Brands",          sub:"Brand portfolio · Brand stories · Product ranges",             color:"#a78bfa", rgb:"167,139,250" },
-    { label:"Products",        sub:"Product catalog · Filters · Product detail · Comparison",     color:"#c084fc", rgb:"192,132,252" },
-    { label:"Resources",       sub:"Content hub · Guides · Case studies · Downloads",             color:"#34d399", rgb:"52,211,153" },
-    { label:"Contact Sales",   sub:"Lead capture · Enquiry forms · Regional contacts",            color:"#f59e0b", rgb:"245,158,11" },
+    { label:"Home",             sub:"Brand entry · Solutions overview · Featured products",                color:"#60a5fa", rgb:"96,165,250" },
+    { label:"Coffee Solutions", sub:"Business needs · Solution categories · Use cases",                   color:"#818cf8", rgb:"129,140,248" },
+    { label:"Brands",           sub:"Brand portfolio · Brand stories · Product ranges",                    color:"#a78bfa", rgb:"167,139,250" },
+    { label:"Products",         sub:"Product catalog · Filters · Product detail · Comparison",             color:"#c084fc", rgb:"192,132,252" },
+    { label:"Resources",        sub:"Content hub · Guides · Case studies · Downloads",                    color:"#34d399", rgb:"52,211,153" },
+    { label:"Contact Sales",    sub:"Lead capture · Enquiry forms · Regional contacts",                    color:"#f59e0b", rgb:"245,158,11" },
   ];
   return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"#0d0d10" }}>
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"var(--diagram-bg)" }}>
       <div className="p-6 lg:p-8">
         <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>
           Information Architecture · Nestlé Coffee Partners
         </div>
         <div className="space-y-1.5">
           {nodes.map((n, i) => (
-            <motion.div key={i} initial={{ opacity:0, x:-8 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true }} transition={{ delay:i*0.07 }}
+            <motion.div key={i} initial={{ opacity:0, x:-8 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.07, duration:0.4, ease:[0.25,0.1,0.25,1] }}
               className="flex items-center gap-4">
               <div className="flex flex-col items-center" style={{ minWidth:12 }}>
                 {i > 0 && <div className="w-px h-3 mb-1" style={{ background:`rgba(${n.rgb},0.3)` }} />}
@@ -1952,28 +1774,25 @@ function NestleIADiagram() {
   );
 }
 
-/* ── Design System contribution grid ── */
 function NestleDSContributions() {
   const items = [
-    { n:"Navigation Patterns",      desc:"Reusable header, mega-menu, and mobile navigation patterns aligned with the enterprise design system.",      color:"#60a5fa" },
-    { n:"Commerce Interactions",    desc:"Product card, listing, and detail page interaction patterns supporting consistent commerce experiences.",     color:"#818cf8" },
-    { n:"CTA Standards",            desc:"Standardized call-to-action hierarchy, placement rules, and visual treatment across all page types.",         color:"#a78bfa" },
-    { n:"Card Components",          desc:"Flexible card system supporting product display, solution showcases, and content promotion use cases.",       color:"#34d399" },
-    { n:"Product Listing Patterns", desc:"Filterable, sortable product catalog layouts with consistent information hierarchy and interaction models.",  color:"#f59e0b" },
-    { n:"Product Detail Layouts",   desc:"Structured product detail templates covering imagery, specifications, variants, and conversion elements.",   color:"#c084fc" },
-    { n:"Form Patterns",            desc:"Lead capture, contact, and enquiry form patterns with consistent validation and accessibility standards.",    color:"#fb7185" },
-    { n:"Responsive Behavior",      desc:"Breakpoint-governed layouts ensuring a consistent experience from mobile through desktop without custom fixes.", color:"#60a5fa" },
+    { n:"Navigation Patterns",      desc:"Reusable header, mega-menu, and mobile navigation patterns.",      color:"#60a5fa" },
+    { n:"Commerce Interactions",    desc:"Product card, listing, and detail page interaction patterns.",     color:"#818cf8" },
+    { n:"CTA Standards",            desc:"Standardized call-to-action hierarchy, placement, and language.",  color:"#a78bfa" },
+    { n:"Card Components",          desc:"Flexible card system for product display and content promotion.",   color:"#34d399" },
+    { n:"Product Listing Patterns", desc:"Filterable, sortable catalog layouts with consistent hierarchy.", color:"#f59e0b" },
+    { n:"Product Detail Layouts",   desc:"Structured templates covering imagery, specs, and conversion.",  color:"#c084fc" },
+    { n:"Form Patterns",            desc:"Lead capture and enquiry forms with validation and accessibility.", color:"#fb7185" },
+    { n:"Responsive Behavior",      desc:"Breakpoint-governed layouts from mobile through desktop.",        color:"#60a5fa" },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       {items.map((item, i) => (
-        <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.06 }}
-          className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors"
-          style={{ background:`${item.color}05` }}>
-          <div className="w-2 h-2 rounded-full mb-3" style={{ background:item.color }} />
-          <div className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{item.n}</div>
-          <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{item.desc}</p>
-        </motion.div>
+        <div key={i} className="rounded-xl border border-border p-4" style={{ background:`${item.color}05` }}>
+          <div className="w-2 h-2 rounded-full mb-2" style={{ background:item.color }} />
+          <div className="text-xs font-bold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{item.n}</div>
+          <p className="text-[10px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{item.desc}</p>
+        </div>
       ))}
     </div>
   );
@@ -1982,16 +1801,21 @@ function NestleDSContributions() {
 export function CaseStudyNestle({ onBack }: { onBack: () => void }) {
   const accent = "#34d399";
   const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
-  const callout = (text: string) => (
-    <div className="rounded-2xl border p-5 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
-      <p className="text-sm text-foreground/80 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{text}</p>
-    </div>
-  );
+
+  const OUTCOMES = [
+    { t:"Streamlined user flows",         d:"Customers navigated from solution discovery to contact in fewer, more intuitive steps.",                         c:accent },
+    { t:"Reduced friction in discovery",   d:"Improved filtering, taxonomy, and catalog UX made finding the right solution significantly easier.",              c:"#60a5fa" },
+    { t:"Improved navigation clarity",     d:"Restructured navigation aligned with customer goals rather than internal content organisation.",                  c:"#818cf8" },
+    { t:"Better engagement",              d:"Consistent interaction patterns and clear content hierarchy improved engagement across all page types.",            c:"#a78bfa" },
+    { t:"Improved task completion",        d:"Simplified paths and better CTA strategy reduced the steps required to complete key customer actions.",           c:"#c084fc" },
+    { t:"Stronger conversion performance", d:"UX improvements across discovery, navigation, and conversion paths contributed toward improved lead generation.", c:"#34d399" },
+    { t:"Scalable design through patterns", d:"Design system contributions enabled consistent, faster delivery of future pages.",                              c:"#f59e0b" },
+  ];
 
   return (
-    <BaseCaseStudy onBack={onBack} num="03" accentColor={accent}
+    <BaseCaseStudy onBack={onBack} num="02" accentColor={accent}
       title="Nestlé" titleHighlight="Coffee Partners"
-      description="Optimizing digital commerce journeys through UX strategy, experience design, and scalable design systems."
+      description="Optimizing digital commerce journeys through UX strategy, conversion optimization, and reusable experience patterns."
       toc={NESTLE_TOC}
       meta={[
         { label: "Role",            value: "UX Strategy · Experience Design · Design System" },
@@ -2001,783 +1825,240 @@ export function CaseStudyNestle({ onBack }: { onBack: () => void }) {
       ]}
       heroVisual={<VisualNPSPlatform accent={accent} />}
     >
-      {cs("overview", "01", "Project Overview",
-        <div className="space-y-4 max-w-2xl">
-          <p className="text-[15px] text-muted-foreground leading-[1.8]" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Nestlé Coffee Partners required a modern digital experience that simplified customer journeys, improved product discovery, and reduced friction across key conversion paths. My role focused on UX strategy, interaction design, navigation optimization, and reusable design system contributions that enabled a more intuitive purchasing experience.
-          </p>
-          <p className="text-[15px] text-muted-foreground leading-[1.8]" style={{ fontFamily:"'Inter',sans-serif" }}>
-            The engagement positioned UX as a strategic capability — not a visual layer — addressing information architecture, journey optimization, and design system alignment to support long-term digital commerce performance.
-          </p>
-        </div>
-      )}
 
-      {cs("context", "02", "Business Context",
+      {/* ── 01 BUSINESS CHALLENGE ── */}
+      {cs("challenge", "01", "Business Challenge",
         <>
-          {callout("Nestlé Coffee Partners serves business customers discovering coffee solutions, exploring products, and making informed purchasing decisions. The existing digital experience created friction at every stage of that journey.")}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="rounded-[20px] border p-6 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
+            <p className="text-base font-medium text-foreground/85 leading-[1.65]" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              Nestlé Coffee Partners' digital presence created unnecessary friction across every stage of the customer journey — from product discovery through to contact — reducing engagement and limiting conversion performance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
             {[
-              { label:"Customer Goal",   value:"Discover, evaluate, and select the right coffee solution for their business quickly and confidently.", color:accent },
-              { label:"Business Goal",   value:"Convert business customers through a digital experience that reduces sales friction and supports lead generation.", color:"#60a5fa" },
-              { label:"UX Objective",    value:"Simplify the overall experience while supporting engagement, product discovery, and conversion across the customer journey.", color:"#a78bfa" },
-            ].map((item, i) => (
-              <div key={i} className="rounded-2xl border border-border p-5" style={{ background:`${item.color}06` }}>
-                <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{item.label}</div>
-                <p className="text-sm text-foreground/80 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{item.value}</p>
-              </div>
+              { severity:"Critical", label:"Complex navigation hierarchy", desc:"Navigation reflected internal organisation rather than customer mental models — making exploration slow and confusing.", c:"#fb7185" },
+              { severity:"Critical", label:"Friction within conversion paths", desc:"CTA placement, form design, and contact pathways created unnecessary friction before conversion — reducing qualified leads.", c:"#f59e0b" },
+              { severity:"High",     label:"Difficult product discovery", desc:"Without effective filtering, search, and catalog structure, customers struggled to find the right solution.", c:"#60a5fa" },
+            ].map((p, i) => (
+              <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.08, duration:0.45, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:"var(--overlay-xs)" }}>
+                <div className="flex items-center gap-2 mb-3"><div className="w-2 h-2 rounded-full" style={{ background:p.c }} /><span className="text-[9px] font-semibold uppercase tracking-widest" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.severity}</span></div>
+                <p className="text-sm font-bold text-foreground/85 mb-1.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.label}</p>
+                <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
+              </motion.div>
             ))}
           </div>
+
+          <CSAccordion label="Full Challenge Analysis" accent={accent}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { t:"Complex navigation hierarchy",                     d:"Navigation reflected internal org rather than customer mental models — exploration was slow and confusing.", c:"#fb7185" },
+                { t:"Inconsistent interaction patterns",                 d:"Different page templates used inconsistent UI patterns, increasing cognitive load across the journey.", c:"#fb7185" },
+                { t:"Long decision-making journeys",                     d:"Too many steps to reach relevant product information, increasing drop-off at critical decision points.", c:"#f59e0b" },
+                { t:"Friction within conversion paths",                  d:"CTA placement, form design, and contact pathways created unnecessary friction before conversion.", c:"#f59e0b" },
+                { t:"Difficult product discovery",                        d:"Without effective filtering and search, customers struggled to find the right solutions.", c:"#60a5fa" },
+                { t:"Limited visual hierarchy",                          d:"Page layouts lacked clear content hierarchy, making it difficult to identify key information.", c:"#60a5fa" },
+                { t:"Multiple entry points with inconsistent experiences", d:"Different landing experiences for the same customer segment created confusion.", c:"#818cf8" },
+                { t:"Need for reusable design components",               d:"Page-specific designs created inconsistency and slowed development velocity.", c:"#818cf8" },
+              ].map((p, i) => (
+                <div key={i} className="rounded-xl border border-border p-4" style={{ background:"var(--overlay-xs)" }}>
+                  <div className="flex items-center gap-2 mb-1.5"><div className="w-1.5 h-1.5 rounded-full" style={{ background:p.c }} /></div>
+                  <p className="text-xs font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
+                  <p className="text-[10px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
+                </div>
+              ))}
+            </div>
+          </CSAccordion>
         </>
       )}
 
-      {cs("challenges", "03", "UX Challenges",
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { t:"Complex navigation hierarchy",                     d:"Navigation structure reflected internal organization rather than customer mental models — making exploration slow and confusing.",    c:"#fb7185" },
-            { t:"Inconsistent interaction patterns",                 d:"Different page templates used inconsistent UI patterns, increasing cognitive load across the journey.",                            c:"#fb7185" },
-            { t:"Long decision-making journeys",                     d:"Customers required too many steps to reach relevant product information, increasing drop-off at critical decision points.",          c:"#f59e0b" },
-            { t:"Friction within conversion paths",                  d:"Call-to-action placement, form design, and contact pathways created unnecessary friction before conversion.",                       c:"#f59e0b" },
-            { t:"Difficult product discovery",                        d:"Without effective filtering, search, and product catalog structure, customers struggled to find the right solutions.",              c:"#60a5fa" },
-            { t:"Limited visual hierarchy",                          d:"Page layouts lacked clear content hierarchy, making it difficult for customers to identify the most important information.",         c:"#60a5fa" },
-            { t:"Multiple entry points with inconsistent experiences", d:"Different landing experiences for the same customer segment created confusion and weakened brand coherence.",                    c:"#818cf8" },
-            { t:"Need for reusable design components",               d:"Page-specific design decisions rather than reusable patterns created inconsistency and slowed development velocity.",              c:"#818cf8" },
-          ].map((p, i) => (
-            <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.06 }}
-              className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="w-2 h-2 rounded-full mb-2" style={{ background:p.c }} />
-              <p className="text-sm font-semibold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
-              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
-            </motion.div>
-          ))}
-        </div>
-      )}
-
-      {cs("vision", "04", "Experience Vision",
+      {/* ── 02 STRATEGIC APPROACH ── */}
+      {cs("approach", "02", "Strategic Approach",
         <>
-          <div className="rounded-[20px] border border-border p-8 lg:p-12 mb-8 relative overflow-hidden"
-            style={{ background:`linear-gradient(135deg,rgba(52,211,153,0.07) 0%,rgba(17,17,20,0) 60%)` }}>
+          <div className="rounded-[20px] border border-border p-8 mb-6 relative overflow-hidden" style={{ background:`linear-gradient(135deg,rgba(52,211,153,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
             <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
-            <div className="text-[10px] text-muted-foreground/40 uppercase tracking-widest mb-4" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Experience Vision</div>
-            <blockquote className="text-2xl md:text-3xl font-bold text-foreground/90 leading-[1.2] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-4" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Experience Vision</div>
+            <p className="text-xl md:text-2xl font-bold text-foreground/90 leading-[1.25] mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
               "From Discovery to Decision — with as little friction as possible."
-            </blockquote>
-            <p className="text-sm text-muted-foreground max-w-xl leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
+            </p>
+            <p className="text-sm text-muted-foreground/60 leading-relaxed max-w-xl" style={{ fontFamily:"'Inter',sans-serif" }}>
               Every design decision was evaluated against one standard: does this help a business customer move confidently from discovering a solution to contacting sales?
             </p>
           </div>
-          <div className="relative">
-            <div className="absolute hidden sm:block top-5 left-5 right-5 h-px pointer-events-none"
-              style={{ background:`linear-gradient(90deg,rgba(107,107,122,0.2),rgba(52,211,153,0.6))` }} />
-            <div className="grid grid-cols-3 sm:grid-cols-7 gap-3 sm:gap-0 relative">
-              {["Landing","Discover Solutions","Browse Products","Learn","Compare","Contact Sales","Convert"].map((s, i) => (
-                <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:i*0.07 }}
-                  className="flex flex-col items-center text-center">
-                  <div className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center mb-2 ${i===6 ? "" : ""}`}
-                    style={{ background:i===6?`linear-gradient(135deg,${accent}25,${accent}10)`:  "rgba(255,255,255,0.03)", border:`1px solid ${i===6?accent+"50":"rgba(255,255,255,"+(0.06+i*0.02)+")"}`, boxShadow:i===6?`0 0 14px ${accent}20`:"none" }}>
-                    <span className="text-[8px] font-bold" style={{ color:i===6?accent:`rgba(236,236,236,${0.3+i*0.1})`, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</span>
-                  </div>
-                  <div className="text-[9px] font-medium leading-tight" style={{ color:i===6?accent:`rgba(236,236,236,${0.35+i*0.09})`, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{s}</div>
-                </motion.div>
+
+          <div className="mb-5">
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Six UX Strategy Pillars</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[
+                { n:"01", t:"Simplify Navigation",                c:accent },
+                { n:"02", t:"Improve Information Hierarchy",       c:"#60a5fa" },
+                { n:"03", t:"Reduce Cognitive Load",               c:"#818cf8" },
+                { n:"04", t:"Guide Decision Making",               c:"#a78bfa" },
+                { n:"05", t:"Strengthen CTA Strategy",             c:"#c084fc" },
+                { n:"06", t:"Build Reusable Patterns",             c:"#f59e0b" },
+              ].map((p, i) => (
+                <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border p-3" style={{ background:`${p.c}06` }}>
+                  <span className="text-[9px] font-bold shrink-0" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.n}</span>
+                  <span className="text-xs font-semibold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</span>
+                </div>
               ))}
             </div>
           </div>
-        </>
-      )}
 
-      {cs("journey", "05", "User Journey Optimization", <NestleJourneyFlow />)}
+          <div className="mb-5"><NestleJourneyFlow /></div>
 
-      {cs("strategy", "06", "UX Strategy",
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {[
-            { n:"01", title:"Simplify Navigation",               desc:"Restructured navigation to reflect customer mental models rather than internal content hierarchy — reducing the steps required to reach relevant sections.",      color:accent },
-            { n:"02", title:"Improve Information Hierarchy",      desc:"Established clear visual and content hierarchy on every page type — ensuring customers can quickly identify the most relevant information.",                     color:"#60a5fa" },
-            { n:"03", title:"Reduce Cognitive Load",              desc:"Eliminated redundant content, consolidated overlapping sections, and simplified interaction patterns to reduce decision fatigue.",                                 color:"#818cf8" },
-            { n:"04", title:"Guide Decision Making",              desc:"Introduced comparison patterns, solution-focused content structures, and contextual guidance to help customers make confident decisions faster.",                   color:"#a78bfa" },
-            { n:"05", title:"Strengthen Call-to-Action Strategy", desc:"Redesigned CTA placement, hierarchy, and language to align with customer intent at each journey stage — reducing friction before conversion.",                     color:"#c084fc" },
-            { n:"06", title:"Build Reusable Experience Patterns", desc:"Contributed reusable navigation, commerce, and content patterns to the design system — enabling consistent delivery across the entire website.",                  color:"#f59e0b" },
-          ].map((p, i) => (
-            <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${p.color}05` }}>
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold mb-3" style={{ background:`${p.color}15`, color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>{p.n}</div>
-              <h4 className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.title}</h4>
-              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("ia", "07", "Information Architecture", <NestleIADiagram />)}
-
-      {cs("conversion", "08", "Conversion Optimization",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Conversion optimization focused on removing friction rather than adding features. Each improvement targeted a specific drop-off point in the customer journey.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { before:"Deeply nested navigation requiring multiple clicks to reach relevant sections",                     after:"Flat, customer-goal-oriented navigation with direct access to solutions and products",           color:accent },
-              { before:"Inconsistent page layouts making it difficult to identify primary content and actions",             after:"Consistent information hierarchy with clear primary, secondary, and tertiary content zones",   color:"#60a5fa" },
-              { before:"CTAs buried within body content and inconsistent in design and placement",                          after:"Prominent, contextually appropriate CTAs positioned at the natural decision points of each page", color:"#818cf8" },
-              { before:"Varied interaction models across page types creating a learning curve",                              after:"Consistent interaction patterns that transfer across navigation, products, and contact flows",    color:"#a78bfa" },
-              { before:"Multi-step processes with unnecessary fields and unclear progression",                               after:"Simplified flows with reduced required steps and progressive disclosure where appropriate",     color:"#c084fc" },
-              { before:"Important product information hidden below the fold or buried in body copy",                        after:"Prioritized content hierarchy ensuring key information is visible without excessive scrolling",  color:"#34d399" },
-              { before:"Product catalog without structured filtering or meaningful navigation",                              after:"Filterable catalog with clear taxonomy aligned to customer decision criteria",                  color:"#f59e0b" },
-              { before:"Long research journeys with no guided paths toward contact or conversion",                          after:"Contextual guidance and solution-matching patterns shortening the decision timeline",           color:"#fb7185" },
-            ].map((item, i) => (
-              <div key={i} className="rounded-2xl border border-border overflow-hidden hover:border-white/14 transition-colors">
-                <div className="p-4 border-b border-border" style={{ background:"rgba(251,113,133,0.04)" }}>
-                  <div className="flex items-center gap-2 mb-2"><div className="w-1.5 h-1.5 rounded-full bg-red-400/60" /><span className="text-[8px] font-medium uppercase tracking-widest text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Before</span></div>
-                  <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{item.before}</p>
+          <CSAccordion label="Strategy Principles in Detail" accent={accent}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { n:"Simplify Navigation", d:"Restructured navigation to reflect customer mental models rather than internal content hierarchy — reducing steps to reach relevant sections." },
+                { n:"Improve Information Hierarchy", d:"Established clear visual and content hierarchy on every page type — ensuring customers quickly identify the most relevant information." },
+                { n:"Reduce Cognitive Load", d:"Eliminated redundant content, consolidated overlapping sections, and simplified interaction patterns to reduce decision fatigue." },
+                { n:"Guide Decision Making", d:"Introduced comparison patterns, solution-focused content, and contextual guidance to help customers make confident decisions faster." },
+                { n:"Strengthen CTA Strategy", d:"Redesigned CTA placement, hierarchy, and language to align with customer intent at each journey stage — reducing friction before conversion." },
+                { n:"Build Reusable Patterns", d:"Contributed reusable navigation, commerce, and content patterns to the design system — enabling consistent delivery across the website." },
+              ].map((p, i) => (
+                <div key={i} className="flex gap-3 rounded-xl border border-border p-4" style={{ background:"var(--overlay-xs)" }}>
+                  <span className="text-[10px] font-bold shrink-0 mt-0.5" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</span>
+                  <div><p className="text-xs font-bold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.n}</p><p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p></div>
                 </div>
-                <div className="p-4" style={{ background:`${item.color}05` }}>
-                  <div className="flex items-center gap-2 mb-2"><div className="w-1.5 h-1.5 rounded-full" style={{ background:item.color }} /><span className="text-[8px] font-medium uppercase tracking-widest" style={{ color:item.color, fontFamily:"'JetBrains Mono',monospace" }}>After</span></div>
-                  <p className="text-[11px] text-muted-foreground/65 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{item.after}</p>
+              ))}
+            </div>
+          </CSAccordion>
+        </>
+      )}
+
+      {/* ── 03 SOLUTION ── */}
+      {cs("solution", "03", "Solution",
+        <>
+          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
+            The solution focused on restructuring the information architecture, optimising conversion paths, and establishing reusable design patterns that could scale consistently across the platform.
+          </p>
+
+          <div className="mb-5"><NestleIADiagram /></div>
+
+          {/* Before/After compact summary */}
+          <div className="mb-5">
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Conversion Optimisation — Key Changes</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {[
+                { area:"Navigation",     from:"Reflected internal org structure", to:"Customer goal-oriented, direct access" },
+                { area:"Page Hierarchy", from:"Inconsistent content prioritisation", to:"Clear primary/secondary/tertiary zones" },
+                { area:"CTA Strategy",   from:"CTAs buried in body content", to:"Prominent, contextually placed at decision points" },
+                { area:"Product Discovery", from:"No effective filtering or taxonomy", to:"Structured catalog aligned to decision criteria" },
+              ].map((item, i) => (
+                <div key={i} className="rounded-xl border border-border overflow-hidden">
+                  <div className="px-3 py-2 border-b border-border text-[9px] font-semibold uppercase tracking-wider" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace", background:`${accent}08` }}>{item.area}</div>
+                  <div className="grid grid-cols-2 divide-x divide-border">
+                    <div className="p-3"><div className="text-[7px] text-red-400/50 uppercase mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Before</div><p className="text-[9px] text-muted-foreground/45" style={{ fontFamily:"'Inter',sans-serif" }}>{item.from}</p></div>
+                    <div className="p-3" style={{ background:`${accent}04` }}><div className="text-[7px] uppercase mb-1" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>After</div><p className="text-[9px] text-muted-foreground/65" style={{ fontFamily:"'Inter',sans-serif" }}>{item.to}</p></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <CSAccordion label="Design System Contributions" accent={accent}>
+              <div className="mb-2 text-xs text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
+                Rather than designing unique solutions for individual pages, every pattern was evaluated for system-level reusability.
+              </div>
+              <NestleDSContributions />
+            </CSAccordion>
+
+            <CSAccordion label="Key Design Decisions & Rationale" accent={accent}>
+              <div className="space-y-3">
+                {[
+                  { d:"Simplifying navigation over adding functionality", r:"Adding more navigation options would have increased cognitive load. Removing unnecessary paths made exploration faster and more intuitive.", out:"Customers reached relevant content in fewer steps." },
+                  { d:"Prioritising customer goals over internal structure", r:"Restructuring around customer needs rather than what Nestlé wanted to show fundamentally improved the experience.", out:"Navigation aligned with customer mental models." },
+                  { d:"Reusable patterns instead of unique page designs", r:"Designing for the system rather than the page enabled scalable, consistent delivery across the entire website.", out:"Patterns contributed to the design system and reused across future pages." },
+                ].map((d, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4 grid grid-cols-12 gap-4" style={{ background:"var(--overlay-xs)" }}>
+                    <div className="col-span-12 md:col-span-4"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Decision</div><p className="text-xs font-bold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{d.d}</p></div>
+                    <div className="col-span-12 md:col-span-5"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Rationale</div><p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{d.r}</p></div>
+                    <div className="col-span-12 md:col-span-3"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Outcome</div><p className="text-[9px] leading-relaxed" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{d.out}</p></div>
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Collaboration" accent={accent}>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Teams</div>
+                  {["Product Owners","Marketing Teams","Business Stakeholders","Development Teams","Content Teams","Quality Assurance"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:accent }} />{s}</div>
+                  ))}
+                </div>
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Activities</div>
+                  {["Discovery & requirements workshops","Navigation & IA review sessions","Usability walkthroughs and critiques","Iterative design reviews","Developer handoff & implementation support","QA and accessibility review cycles"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:"#818cf8" }} />{s}</div>
+                  ))}
                 </div>
               </div>
-            ))}
+            </CSAccordion>
           </div>
         </>
       )}
 
-      {cs("system", "09", "Design System Contributions",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Rather than designing unique solutions for individual pages, every pattern was evaluated for system-level reusability. These contributions ensured consistency across the experience and reduced future design and development effort.
-          </p>
-          <NestleDSContributions />
-        </>
-      )}
-
-      {cs("decisions", "10", "Key UX Decisions",
-        <div className="space-y-3">
-          {[
-            { d:"Simplifying navigation over adding functionality",             r:"Adding more navigation options would have increased cognitive load. Removing unnecessary paths and consolidating overlapping sections made exploration faster and more intuitive.",           out:"Customers reached relevant content in fewer steps." },
-            { d:"Prioritizing customer goals over internal content structure",   r:"The original structure reflected internal organization. Restructuring around customer needs — what they came to find, not what Nestlé wanted to show — fundamentally improved the experience.", out:"Navigation aligned with customer mental models rather than business silos." },
-            { d:"Improving information hierarchy before redesigning visual UI",  r:"Visual redesign without structural clarity would have produced more attractive confusion. Establishing content hierarchy first ensured that visual improvements reinforced clarity.",         out:"Content became easier to scan and understand before any visual changes." },
-            { d:"Using reusable patterns instead of unique page designs",        r:"Bespoke page designs create maintenance debt and inconsistency. Designing for the system rather than the page enabled scalable, consistent delivery across the entire website.",             out:"Patterns contributed to the design system and could be reused across future pages." },
-            { d:"Aligning interaction models across the website",                r:"Different sections using different interaction conventions created a learning curve. Standardizing key interactions reduced cognitive load and improved task completion confidence.",           out:"Users transferred knowledge between sections rather than relearning behaviors." },
-          ].map((d, i) => (
-            <div key={i} className="rounded-2xl border border-border p-6 hover:border-white/14 transition-colors grid grid-cols-12 gap-4" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="col-span-12 md:col-span-5">
-                <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Decision</div>
-                <h4 className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{d.d}</h4>
-              </div>
-              <div className="col-span-12 md:col-span-4">
-                <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Rationale</div>
-                <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{d.r}</p>
-              </div>
-              <div className="col-span-12 md:col-span-3">
-                <div className="text-[9px] text-muted-foreground/40 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Outcome</div>
-                <p className="text-xs leading-relaxed" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{d.out}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("collaboration", "11", "Collaboration",
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-border p-5" style={{ background:"rgba(255,255,255,0.02)" }}>
-            <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>Stakeholder Groups</div>
-            {["Product Owners","Marketing Teams","Business Stakeholders","Development Teams","Content Teams","Quality Assurance"].map(s => (
-              <div key={s} className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}>
-                <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:accent }} />{s}
-              </div>
-            ))}
-          </div>
-          <div className="rounded-2xl border border-border p-5" style={{ background:"rgba(255,255,255,0.02)" }}>
-            <div className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color:"#60a5fa", fontFamily:"'JetBrains Mono',monospace" }}>Collaboration Activities</div>
-            {["Discovery and requirements workshops","Navigation and IA review sessions","Usability walkthroughs and design critiques","Iterative design reviews with product and marketing","Developer handoff and implementation support","QA and accessibility review cycles"].map(s => (
-              <div key={s} className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}>
-                <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:"#60a5fa" }} />{s}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {cs("outcomes", "12", "Business Outcomes",
+      {/* ── 04 BUSINESS IMPACT ── */}
+      {cs("impact", "04", "Business Impact",
         <>
           <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
             Outcomes focused on qualitative improvements that create the conditions for conversion — reducing friction, improving clarity, and aligning the digital experience with customer intent.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { t:"Streamlined user flows across key conversion journeys", d:"Customers could navigate from solution discovery to contact in fewer, more intuitive steps.",                                          c:accent },
-              { t:"Reduced friction during product discovery",             d:"Improved filtering, taxonomy, and product catalog UX made it easier for customers to find the right solution.",                       c:"#60a5fa" },
-              { t:"Improved navigation clarity",                           d:"Restructured navigation aligned with customer goals rather than internal content organization.",                                       c:"#818cf8" },
-              { t:"Better engagement across touchpoints",                  d:"Consistent interaction patterns and clear content hierarchy improved engagement across all page types.",                                c:"#a78bfa" },
-              { t:"Improved task completion",                              d:"Simplified conversion paths and better CTA strategy reduced the number of steps required to complete key customer actions.",           c:"#c084fc" },
-              { t:"Stronger conversion performance",                       d:"UX improvements across discovery, navigation, and conversion paths contributed toward improved lead generation performance.",           c:"#34d399" },
-              { t:"Scalable design through reusable patterns",             d:"Design system contributions enabled consistent, faster delivery of future pages without repeating foundational design decisions.",    c:"#f59e0b" },
-            ].map((o, i) => (
-              <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-colors" style={{ background:`${o.c}05` }}>
-                <div className="w-2 h-2 rounded-full mb-2" style={{ background:o.c }} />
+            {OUTCOMES.map((o, i) => (
+              <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ duration:0.4, delay:i*0.07, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${o.c}05` }}>
+                <div className="w-2 h-2 rounded-full mb-3" style={{ background:o.c }} />
                 <div className="text-sm font-semibold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{o.t}</div>
-                <p className="text-xs text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{o.d}</p>
-              </div>
+                <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{o.d}</p>
+              </motion.div>
             ))}
           </div>
         </>
       )}
 
-      {cs("reflection", "13", "Reflection",
-        <div className="rounded-[20px] border border-border p-8 lg:p-12 relative overflow-hidden"
-          style={{ background:`linear-gradient(135deg,rgba(52,211,153,0.06) 0%,rgba(17,17,20,0) 60%)` }}>
-          <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
-          <div className="absolute top-6 left-7 text-[80px] font-bold leading-none pointer-events-none select-none" style={{ color:`${accent}06`, fontFamily:"'Bricolage Grotesque',sans-serif" }}>"</div>
-          <div className="relative max-w-2xl">
-            <blockquote className="text-lg md:text-xl font-semibold text-foreground/88 leading-[1.35] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
-              "The most valuable lesson from this project was that improving conversion is rarely about adding more features. It is about reducing friction, improving clarity, and helping customers make confident decisions through thoughtful UX strategy."
-            </blockquote>
-            <p className="text-sm text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
-              Every interaction should guide users naturally toward their goals while supporting the business objectives behind the experience.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {cs("designsystem", "14", "Powered by a Scalable Design System",
+      {/* ── 05 REFLECTION ── */}
+      {cs("reflection", "05", "Reflection",
         <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Many interaction patterns, navigation structures, and reusable components developed during this engagement were aligned with the Enterprise Experience Design System — ensuring consistency, maintainability, and efficient collaboration across design and development teams.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            {[["Shared Components","#a78bfa"],["Design Tokens","#818cf8"],["Navigation Patterns","#60a5fa"],["Commerce Patterns","#34d399"]].map(([l,c]) => (
-              <div key={l as string} className="rounded-xl border border-border p-4 text-center" style={{ background:`${c}07`, borderColor:`${c}30` }}>
-                <div className="text-xs font-semibold" style={{ color:c as string, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{l}</div>
-              </div>
-            ))}
+          <div className="rounded-[20px] border border-border p-8 lg:p-12 mb-8 relative overflow-hidden"
+            style={{ background:`linear-gradient(135deg,rgba(52,211,153,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
+            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
+            <div className="relative max-w-2xl">
+              <blockquote className="text-lg md:text-xl font-semibold text-foreground/88 leading-[1.35] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+                "The most valuable lesson from this project was that improving conversion is rarely about adding more features. It is about reducing friction, improving clarity, and helping customers make confident decisions through thoughtful UX strategy."
+              </blockquote>
+              <p className="text-sm text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
+                Every interaction should guide users naturally toward their goals while supporting the business objectives behind the experience.
+              </p>
+            </div>
           </div>
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-border">
             <div>
-              <p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Enterprise Experience Design System</p>
-              <p className="text-xs text-muted-foreground/50" style={{ fontFamily:"'Inter',sans-serif" }}>Explore the shared design system foundation that powers this and other enterprise experiences.</p>
+              <p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Interested in enterprise commerce UX?</p>
+              <p className="text-xs text-muted-foreground/45" style={{ fontFamily:"'Inter',sans-serif" }}>Available for UX leadership, advisory, and speaking.</p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground hover:border-white/20 transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button>
-              <button onClick={onBack} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background:"linear-gradient(135deg,#a78bfa,#7c3aed)", fontFamily:"'Inter',sans-serif", boxShadow:"0 4px 16px rgba(124,58,237,0.3)" }}>
-                Explore Enterprise Design System →
+              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground hover:border-white/20 transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back to Portfolio</button>
+              <button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }}
+                className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90"
+                style={{ background:`linear-gradient(135deg,${accent},#059669)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px rgba(52,211,153,0.25)` }}>
+                Get in Touch
               </button>
             </div>
           </div>
         </>
       )}
+
     </BaseCaseStudy>
   );
 }
 
-/* ════════════════════════════════════════════
-   CASE STUDY 04 — UX Leadership & Design Ops
-════════════════════════════════════════════ */
 
-const LEADERSHIP_TOC = [
-  { id: "leadership",     label: "Team Leadership" },
-  { id: "mentoring",      label: "Mentoring" },
-  { id: "reviews",        label: "Design Reviews" },
-  { id: "workshops",      label: "Stakeholder Workshops" },
-  { id: "collaboration",  label: "Cross-functional" },
-  { id: "governance",     label: "UX Governance" },
-  { id: "delivery",       label: "Delivery Framework" },
-  { id: "quality",        label: "Design Quality" },
-  { id: "impact",         label: "Organisational Impact" },
-];
-
-export function OrgGrowthChart() {
-  const data = [
-    { year: "2019", count: 3,  note: "IC-only team" },
-    { year: "2020", count: 8,  note: "First manager hired" },
-    { year: "2021", count: 18, note: "Design Ops launched" },
-    { year: "2022", count: 35, note: "3 squads, DesignOps" },
-    { year: "2023", count: 60, note: "4 pillars, 3 leads" },
-  ];
-  const max = 60;
-  return (
-    <div className="rounded-[20px] border border-border p-6 lg:p-8" style={{ background: "#0d0d10" }}>
-      <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-6" style={{ fontFamily: "'JetBrains Mono',monospace" }}>Design Org Growth · 2019 – 2023</div>
-      <div className="flex items-end gap-4 h-40">
-        {data.map((d, i) => (
-          <div key={i} className="flex-1 flex flex-col items-center gap-2">
-            <div className="text-sm font-bold text-foreground/80" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>{d.count}</div>
-            <div className="w-full rounded-t-lg relative overflow-hidden transition-all duration-700" style={{ height: `${(d.count / max) * 100}%`, background: i === data.length - 1 ? "linear-gradient(to top,#7c3aed,#a78bfa)" : `rgba(167,139,250,${0.15 + i * 0.12})` }}>
-              {i === data.length - 1 && <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "rgba(255,255,255,0.3)" }} />}
-            </div>
-            <div className="text-[9px] text-muted-foreground/40 text-center" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{d.year}</div>
-            <div className="text-[8px] text-muted-foreground/30 text-center leading-tight" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{d.note}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function GovernanceModel() {
-  const quadrants = [
-    { label: "Principles", desc: "What we believe about good design — non-negotiable across all products and squads.", examples: ["Clarity over cleverness","Accessibility first","Progressive disclosure"], color: "#a78bfa", pos: "top-left" },
-    { label: "Standards", desc: "Specific, measurable requirements that all shipped work must meet.", examples: ["WCAG 2.2 AA","Token-only styling","Design review before handoff"], color: "#60a5fa", pos: "top-right" },
-    { label: "Processes", desc: "How we work together — from concept to ship. Flexible by squad, governed at checkpoints.", examples: ["RFC model","Weekly crit","Handoff protocol"], color: "#34d399", pos: "bottom-left" },
-    { label: "Tools", desc: "Shared toolstack enabling collaboration, documentation, and consistency at scale.", examples: ["Figma + Variables","Storybook","Notion DS wiki"], color: "#f59e0b", pos: "bottom-right" },
-  ];
-  return (
-    <div className="grid grid-cols-2 gap-3">
-      {quadrants.map((q, i) => (
-        <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background: `${q.color}06` }}>
-          <div className="flex items-center gap-2 mb-3"><div className="w-2.5 h-2.5 rounded-sm" style={{ background: q.color }} /><span className="text-sm font-bold" style={{ color: q.color, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{q.label}</span></div>
-          <p className="text-xs text-muted-foreground/60 leading-relaxed mb-3" style={{ fontFamily: "'Inter',sans-serif" }}>{q.desc}</p>
-          <div className="space-y-1">
-            {q.examples.map(e => <div key={e} className="flex items-center gap-2"><div className="w-1 h-1 rounded-full" style={{ background: q.color }} /><span className="text-[10px] text-muted-foreground/50" style={{ fontFamily: "'JetBrains Mono',monospace" }}>{e}</span></div>)}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function CaseStudyLeadership({ onBack }: { onBack: () => void }) {
-  const accent = "#c084fc";
-  const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
-
-  return (
-    <BaseCaseStudy onBack={onBack} num="04" accentColor={accent}
-      title="UX Leadership &" titleHighlight="Design Operations"
-      description="Building and scaling a 60-person design organisation from 3 — establishing the processes, culture, governance, and delivery frameworks that enabled enterprise design at speed."
-      toc={LEADERSHIP_TOC}
-      meta={[
-        { label: "Scope", value: "Meridian Systems" },
-        { label: "Role", value: "VP of Product Design" },
-        { label: "Period", value: "2019 – 2023" },
-        { label: "Org Size", value: "3 → 60 designers" },
-        { label: "Squads", value: "12 cross-functional" },
-        { label: "Focus", value: "Leadership · DesignOps" },
-      ]}
-      heroVisual={
-        <div className="relative w-full h-full flex flex-col justify-center p-8 select-none" style={{ minHeight: 320 }}>
-          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage:"linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize:"40px 40px" }} />
-          <OrgGrowthChart />
-        </div>
-      }
-    >
-      {cs("leadership", "01", "Team Leadership",
-        <>
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-8" style={{ fontFamily: "'Inter',sans-serif" }}>
-            I joined Meridian when the design function was 3 ICs reporting to the CPO with no design infrastructure, no shared tools, and no defined process. Over four years, I built a 60-person organisation structured across four pillars: Product Design, Design Systems, DesignOps, and Brand & Motion.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            {[
-              { pillar:"Product Design",   count:"34",  desc:"Embedded in 9 product squads", color: accent },
-              { pillar:"Design Systems",   count:"10",  desc:"Core systems team + 2 platform leads", color:"#818cf8" },
-              { pillar:"DesignOps",        count:"6",   desc:"Tooling, research ops, programme management", color:"#60a5fa" },
-              { pillar:"Brand & Motion",   count:"10",  desc:"Brand, content design, motion", color:"#f59e0b" },
-            ].map((p, i) => (
-              <div key={i} className="rounded-2xl border border-border p-4" style={{ background: `${p.color}07` }}>
-                <div className="text-2xl font-bold mb-1" style={{ color: p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.count}</div>
-                <div className="text-xs font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.pillar}</div>
-                <div className="text-[9px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{p.desc}</div>
-              </div>
-            ))}
-          </div>
-          <OrgGrowthChart />
-        </>
-      )}
-
-      {cs("mentoring", "02", "Mentoring",
-        <div className="space-y-3">
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily: "'Inter',sans-serif" }}>
-            I believe mentoring is a design systems problem: if you can't make it scale, it doesn't reach everyone who needs it. I built a tiered mentorship model that served 60 designers without requiring 60 one-on-one relationships from me.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              { tier:"1:1 Mentorship", frequency:"Weekly", who:"My 6 direct reports (manager track)", scope:"Career trajectory, leadership challenges, stakeholder management, personal growth", color: accent },
-              { tier:"Group Mentorship", frequency:"Bi-weekly", who:"All ICs — open office hours format", scope:"Portfolio reviews, career questions, cross-team visibility, peer mentorship pairing", color:"#818cf8" },
-              { tier:"Design Residency", frequency:"Quarterly", who:"Juniors 0–2yr experience", scope:"3-month structured programme: research, systems, and product rotations with senior pairing", color:"#60a5fa" },
-            ].map((m, i) => (
-              <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background: `${m.color}06` }}>
-                <div className="text-[9px] font-medium mb-1" style={{ color: m.color, fontFamily:"'JetBrains Mono',monospace" }}>{m.frequency}</div>
-                <div className="text-sm font-bold text-foreground/85 mb-0.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.tier}</div>
-                <div className="text-[10px] text-muted-foreground/40 mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{m.who}</div>
-                <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{m.scope}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {cs("reviews", "03", "Design Reviews",
-        <div className="space-y-3">
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily: "'Inter',sans-serif" }}>
-            Design critique is a skill and a culture — neither arrives automatically. I structured three tiers of review to match the stage of work and the seniority of the reviewer.
-          </p>
-          {[
-            { name:"Weekly Open Crit", format:"90 min · Anyone can present · Blameless critique norms", purpose:"Peer feedback, early exploration review, skill development. No stakeholders — only designers.", facilitator:"Rotating design lead" },
-            { name:"Pre-Handoff Design Review", format:"60 min · Mandatory before engineering handoff · Checklist-driven", purpose:"Quality gate: accessibility, token compliance, edge cases, motion spec, responsive behaviour, copy.", facilitator:"Design systems rep + senior design lead" },
-            { name:"Executive Design Review", format:"Quarterly · CPO + CTO invited · One product per session", purpose:"Strategic alignment, brand cohesion, roadmap input. Drives the product narrative at C-suite level.", facilitator:"VP of Design (me)" },
-          ].map((r, i) => (
-            <div key={i} className="rounded-2xl border border-border p-6 flex gap-5 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold" style={{ background:`${accent}15`, color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</div>
-              <div>
-                <div className="text-sm font-bold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{r.name}</div>
-                <div className="text-[10px] text-muted-foreground/40 mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{r.format}</div>
-                <p className="text-xs text-muted-foreground/60 leading-relaxed mb-2" style={{ fontFamily:"'Inter',sans-serif" }}>{r.purpose}</p>
-                <div className="text-[9px]" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>Facilitator: {r.facilitator}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("workshops", "04", "Stakeholder Workshops",
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { type:"Problem Framing", cadence:"Project kickoff", audience:"PM, Design, Eng, Data", method:"Jobs-to-be-done + opportunity solution tree. Output: agreed problem statement and success metrics before a single wireframe is drawn.", color:accent },
-            { type:"Design Sprint", cadence:"6-week cycles", audience:"Cross-functional squad", method:"5-day structured exploration with daily critique, rapid prototyping, and Friday user testing. Adapted from Google Ventures format for enterprise context.", color:"#818cf8" },
-            { type:"Roadmap Negotiation", cadence:"Quarterly", audience:"CPO + PM leads", method:"Design presents UX debt, accessibility backlog, and systems work as investment cases with ROI framing. Design OKRs proposed and aligned.", color:"#60a5fa" },
-            { type:"Board Design Review", cadence:"Annual", audience:"Board + C-suite", method:"30-min narrative on design's contribution to business outcomes — NPS data, ship velocity, design system adoption. Design as a revenue function.", color:"#f59e0b" },
-          ].map((w, i) => (
-            <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${w.color}06` }}>
-              <div className="flex items-center gap-2 mb-3"><div className="w-2 h-2 rounded-full" style={{ background:w.color }} /><span className="text-[9px]" style={{ color:w.color, fontFamily:"'JetBrains Mono',monospace" }}>{w.cadence} · {w.audience}</span></div>
-              <div className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{w.type}</div>
-              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{w.method}</p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("collaboration", "05", "Cross-functional Collaboration",
-        <div className="rounded-[20px] border border-border p-6" style={{ background:"#0d0d10" }}>
-          <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Cross-functional Rhythm</div>
-          <div className="space-y-2">
-            {[
-              { cadence:"Daily",     with:"Product",     ritual:"Async Figma comments on in-progress work — no meeting required for feedback at this stage.", color:accent },
-              { cadence:"Weekly",    with:"Engineering", ritual:"Design + Eng sync: review handoff readiness, answer implementation questions, flag upcoming design work.", color:"#818cf8" },
-              { cadence:"Bi-weekly", with:"PM",          ritual:"Design + PM prioritisation: backlog review, UX debt triage, upcoming sprint design requirements.", color:"#60a5fa" },
-              { cadence:"Monthly",   with:"Data & Research", ritual:"Design + Data: review analytics from shipped features, inform next design cycle with quantitative evidence.", color:"#34d399" },
-              { cadence:"Quarterly", with:"C-suite",     ritual:"Design strategy review: OKR progress, product quality audit, roadmap influence, headcount case.", color:"#f59e0b" },
-            ].map((r, i) => (
-              <div key={i} className="flex items-center gap-4 py-3 border-b border-border last:border-0">
-                <div className="w-16 shrink-0"><span className="text-[9px]" style={{ color:r.color, fontFamily:"'JetBrains Mono',monospace" }}>{r.cadence}</span></div>
-                <div className="w-24 shrink-0"><span className="text-xs font-semibold text-foreground/70" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{r.with}</span></div>
-                <p className="text-xs text-muted-foreground/50 flex-1" style={{ fontFamily:"'Inter',sans-serif" }}>{r.ritual}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {cs("governance", "06", "UX Governance", <GovernanceModel />)}
-
-      {cs("delivery", "07", "Delivery Framework",
-        <div className="relative">
-          <div className="hidden sm:block absolute left-0 right-0 top-12 h-px bg-border" />
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 relative z-10">
-            {[
-              { phase:"Discovery", weeks:"W1–2", output:"Problem brief, research plan", color:accent },
-              { phase:"Definition", weeks:"W3–4", output:"IA, flows, design principles", color:"#818cf8" },
-              { phase:"Design", weeks:"W5–8", output:"High-fi, prototype, edge cases", color:"#60a5fa" },
-              { phase:"Handoff", weeks:"W9–10", output:"Annotated specs, tokens, Storybook", color:"#34d399" },
-              { phase:"Review", weeks:"Post-ship", output:"Analytics review, UX debt log", color:"#f59e0b" },
-            ].map((p, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center mb-3 relative z-10" style={{ background:"#09090b", borderColor:`${p.color}40` }}>
-                  <div className="w-2.5 h-2.5 rounded-full" style={{ background:p.color }} />
-                </div>
-                <div className="text-xs font-bold text-foreground/85 mb-0.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</div>
-                <div className="text-[9px] text-muted-foreground/40 mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{p.weeks}</div>
-                <div className="text-[9px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.output}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {cs("quality", "08", "Design Quality",
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { dim:"Accessibility", metric:"Zero critical a11y issues at handoff", target:"WCAG 2.2 AA · Automated + manual audit" },
-            { dim:"Token Compliance", metric:"100% token coverage, zero hardcoded values", target:"Enforced by pre-handoff design review checklist" },
-            { dim:"Responsive Coverage", metric:"All screens tested at 4 viewport widths", target:"Mobile · Tablet · Desktop · Wide" },
-            { dim:"Copy Quality", metric:"UX writing reviewed by design + content", target:"Sentence case · Inclusive language · No jargon" },
-            { dim:"Edge Cases", metric:"Zero-state, error, loading, empty defined", target:"Required in every component spec" },
-            { dim:"Prototype Fidelity", metric:"Key flows prototyped before handoff", target:"Figma interactive prototype · User-tested" },
-            { dim:"Annotation Quality", metric:"Every component annotated for engineering", target:"Spacing · States · Interaction · Token refs" },
-            { dim:"Post-launch Review", metric:"Metrics reviewed 4 weeks post-ship", target:"Analytics + CSAT + a11y audit on live product" },
-          ].map((q, i) => (
-            <div key={i} className="rounded-2xl border border-border p-4 flex gap-3 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <CheckCircle2 size={14} style={{ color:accent }} className="shrink-0 mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-foreground/80 mb-0.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{q.dim}</div>
-                <div className="text-xs text-muted-foreground/60 mb-1" style={{ fontFamily:"'Inter',sans-serif" }}>{q.metric}</div>
-                <div className="text-[9px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{q.target}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("impact", "09", "Organisational Impact",
-        <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            {[["3→60","Designers in 4 years",accent],["3","IC designers promoted to manager","#818cf8"],["30%","Of product OKRs owned by design","#60a5fa"],["2","Acquisition exits during tenure","#f59e0b"]].map(([v,l,c],i) => (
-              <div key={i} className="rounded-2xl border border-border p-5 relative overflow-hidden" style={{ background:`${c}06` }}>
-                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${c}50,transparent)` }} />
-                <div className="text-2xl font-bold mb-1" style={{ color:c as string, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{v}</div>
-                <div className="text-xs text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>{l}</div>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-2xl border border-border p-8" style={{ background:`${accent}05` }}>
-            <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Board statement · Q4 2023 Review</div>
-            <p className="text-base text-foreground/80 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
-              "The design organisation has been a material contributor to both acquisition exits and to Meridian's reputation as a design-led company. Aditya built a function that operates with the rigour of product management, the craft of a design studio, and the commercial acumen of a business partner."
-            </p>
-          </div>
-          <div className="mt-12 pt-10 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div><p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Interested in design leadership or advisory?</p></div>
-            <div className="flex gap-3"><button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button><button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }} className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90" style={{ background:`linear-gradient(135deg,${accent},#7c3aed)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px ${accent}30` }}>Get in Touch</button></div>
-          </div>
-        </>
-      )}
-    </BaseCaseStudy>
-  );
-}
-
-/* ════════════════════════════════════════════
-   CASE STUDY 05 — AI-Augmented UX Workflow
-════════════════════════════════════════════ */
-
-const AIUX_TOC = [
-  { id: "philosophy",   label: "Philosophy" },
-  { id: "research",     label: "Research Phase" },
-  { id: "ideation",     label: "Ideation Phase" },
-  { id: "design",       label: "Design Phase" },
-  { id: "documentation",label: "Documentation" },
-  { id: "handoff",      label: "Developer Handoff" },
-  { id: "optimisation", label: "Optimisation" },
-  { id: "adoption",     label: "Team Adoption" },
-  { id: "results",      label: "Results" },
-];
-
-export function AIProcessFlow() {
-  const phases = [
-    { phase: "Research", tools: ["Dovetail + AI","Otter.ai","Claude synthesis"], saving: "70%", color: "#60a5fa" },
-    { phase: "Ideation", tools: ["Midjourney","FigJam AI","Claude brainstorm"], saving: "60%", color: "#a78bfa" },
-    { phase: "Design", tools: ["Figma AI","V0 scaffolding","Cursor"], saving: "40%", color: "#34d399" },
-    { phase: "Docs", tools: ["Claude","Supernova","GitHub Copilot"], saving: "75%", color: "#f59e0b" },
-    { phase: "Handoff", tools: ["Copilot stories","Axe auto-annotate","Style Dictionary AI"], saving: "65%", color: "#fb7185" },
-    { phase: "Test & Optimise", tools: ["Maze AI","Hotjar AI","Lookback"], saving: "50%", color: "#c084fc" },
-  ];
-  return (
-    <div className="rounded-[20px] border border-border p-6 lg:p-8" style={{ background:"#0d0d10" }}>
-      <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-6" style={{ fontFamily:"'JetBrains Mono',monospace" }}>AI-Augmented UX Lifecycle · Time savings vs. traditional workflow</div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {phases.map((p, i) => (
-          <div key={i} className="rounded-2xl border border-border p-4 hover:border-white/14 transition-all duration-300" style={{ background:`${p.color}07` }}>
-            <div className="text-[9px] font-medium mb-2" style={{ color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>Phase {String(i+1).padStart(2,"0")}</div>
-            <div className="text-sm font-bold text-foreground/85 mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</div>
-            <div className="space-y-1 mb-4">
-              {p.tools.map(t => <div key={t} className="text-[8px] text-muted-foreground/50 flex items-center gap-1.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}><div className="w-1 h-1 rounded-full" style={{ background:p.color }} />{t}</div>)}
-            </div>
-            <div className="border-t border-border pt-2">
-              <div className="text-[8px] text-muted-foreground/30 mb-0.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Time saved</div>
-              <div className="text-lg font-bold" style={{ color:p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.saving}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function AIToolMatrix() {
-  const tools = [
-    { name: "Claude",          phases: [true,  true,  false, true,  false, false], color:"#a78bfa" },
-    { name: "GitHub Copilot",  phases: [false, false, true,  true,  true,  false], color:"#60a5fa" },
-    { name: "Dovetail AI",     phases: [true,  false, false, false, false, true],  color:"#34d399" },
-    { name: "Midjourney",      phases: [false, true,  false, false, false, false], color:"#f59e0b" },
-    { name: "Figma AI",        phases: [false, false, true,  false, false, false], color:"#818cf8" },
-    { name: "Supernova",       phases: [false, false, false, true,  true,  false], color:"#fb7185" },
-    { name: "Axe + Script",    phases: [false, false, false, false, true,  true],  color:"#c084fc" },
-    { name: "Maze AI",         phases: [true,  false, false, false, false, true],  color:"#6b6b7a" },
-  ];
-  const phases = ["Research","Ideation","Design","Docs","Handoff","Optimise"];
-  return (
-    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background:"#0d0d10" }}>
-      <div className="grid border-b border-border" style={{ gridTemplateColumns:"160px repeat(6,1fr)" }}>
-        <div className="p-3 border-r border-border"><span className="text-[9px] text-muted-foreground/30 uppercase tracking-widest" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Tool</span></div>
-        {phases.map(p => <div key={p} className="p-3 text-center border-r border-border last:border-r-0"><span className="text-[9px] text-muted-foreground/30" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{p}</span></div>)}
-      </div>
-      {tools.map((t, ti) => (
-        <div key={ti} className="grid border-b border-border last:border-0 hover:bg-white/[0.015] transition-colors" style={{ gridTemplateColumns:"160px repeat(6,1fr)" }}>
-          <div className="p-3 border-r border-border flex items-center gap-2"><div className="w-2 h-2 rounded-full shrink-0" style={{ background:t.color }} /><span className="text-xs text-foreground/70" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{t.name}</span></div>
-          {t.phases.map((active, pi) => (
-            <div key={pi} className="p-3 flex items-center justify-center border-r border-border last:border-r-0">
-              {active ? <div className="w-4 h-4 rounded-md flex items-center justify-center" style={{ background:`${t.color}20` }}><div className="w-2 h-2 rounded-sm" style={{ background:t.color }} /></div> : <div className="w-4 h-4 rounded-md" style={{ background:"rgba(255,255,255,0.03)" }} />}
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function CaseStudyAIUX({ onBack }: { onBack: () => void }) {
-  const accent = "#f59e0b";
-  const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
-
-  const phaseCard = (n: string, phase: string, tools: string, before: string, after: string, saving: string, color: string) => (
-    <div className="rounded-2xl border border-border p-6 hover:border-white/14 transition-colors" style={{ background:`${color}06` }}>
-      <div className="flex items-center justify-between mb-4">
-        <div><div className="text-[9px] font-medium mb-0.5" style={{ color, fontFamily:"'JetBrains Mono',monospace" }}>{n}</div><div className="text-sm font-bold text-foreground/85" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{phase}</div></div>
-        <div className="text-right"><div className="text-2xl font-bold" style={{ color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{saving}</div><div className="text-[9px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>time saved</div></div>
-      </div>
-      <div className="text-[9px] text-muted-foreground/40 mb-2 uppercase tracking-widest" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Tools: {tools}</div>
-      <div className="grid grid-cols-2 gap-3 mt-3">
-        <div><div className="text-[8px] text-red-400/60 mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Before</div><p className="text-xs text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{before}</p></div>
-        <div><div className="text-[8px] mb-1" style={{ color, fontFamily:"'JetBrains Mono',monospace" }}>After</div><p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{after}</p></div>
-      </div>
-    </div>
-  );
-
-  return (
-    <BaseCaseStudy onBack={onBack} num="05" accentColor={accent}
-      title="AI-Augmented" titleHighlight="UX Workflow"
-      description="How AI tooling transformed the end-to-end UX lifecycle — reducing repeatable work by 60%, accelerating exploration 10×, and enabling a 60-person design org to ship with greater quality in less time."
-      toc={AIUX_TOC}
-      meta={[
-        { label: "Scope", value: "Meridian Systems" },
-        { label: "Role", value: "VP of Product Design" },
-        { label: "Period", value: "2022 – 2023" },
-        { label: "Org Size", value: "60 designers" },
-        { label: "Tools Deployed", value: "12 AI tools" },
-        { label: "Avg Time Saved", value: "60% per phase" },
-      ]}
-      heroVisual={
-        <div className="relative w-full h-full flex items-center justify-center p-6 select-none" style={{ minHeight:320 }}>
-          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage:"linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize:"36px 36px" }} />
-          <div className="relative w-full">
-            <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-4 text-center" style={{ fontFamily:"'JetBrains Mono',monospace" }}>AI Tooling Across the UX Lifecycle</div>
-            <div className="flex items-center gap-2 flex-wrap justify-center">
-              {[["Research","#60a5fa"],["Synthesis","#818cf8"],["Ideation","#a78bfa"],["Design","#34d399"],["Docs","#f59e0b"],["Handoff","#fb7185"],["Test","#c084fc"]].map(([phase,color],i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <div className="rounded-xl border py-2 px-3 text-center" style={{ borderColor:`${color}35`, background:`${color}10` }}>
-                    <div className="text-[10px] font-semibold" style={{ color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{phase}</div>
-                    <div className="text-[8px] mt-0.5" style={{ color:`${color}80`, fontFamily:"'JetBrains Mono',monospace" }}>AI ✓</div>
-                  </div>
-                  {i < 6 && <div style={{ width:0, height:0, borderTop:"4px solid transparent", borderBottom:"4px solid transparent", borderLeft:"6px solid rgba(255,255,255,0.1)" }} />}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      }
-    >
-      {cs("philosophy", "01", "Philosophy",
-        <>
-          <div className="rounded-[20px] border border-border p-8 lg:p-12 mb-8 relative overflow-hidden" style={{ background:"linear-gradient(135deg,rgba(245,158,11,0.07) 0%,rgba(17,17,20,0) 60%)" }}>
-            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:"linear-gradient(90deg,transparent,rgba(245,158,11,0.4),transparent)" }} />
-            <blockquote className="text-2xl md:text-3xl font-bold text-foreground/90 leading-[1.2] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
-              "AI doesn't replace design judgment. It eliminates the tax of getting to a decision."
-            </blockquote>
-            <p className="text-sm text-muted-foreground max-w-xl leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
-              Our AI integration strategy was built on a simple framework: identify every task in the design workflow that is mechanical, repeatable, and low-judgment. Apply AI there. Protect every task that requires synthesis, empathy, or strategic reasoning. Apply human craft there.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            {[["AI handles","Transcription · Synthesis · Documentation · First-draft generation · Code boilerplate · Pattern matching","rgba(245,158,11,0.08)","#f59e0b"],["Humans handle","Empathy · Strategic framing · Quality judgment · Ethical reasoning · Novel problem-solving · Stakeholder trust","rgba(167,139,250,0.08)","#a78bfa"],["Both together","Concept exploration · Design critique · Research analysis · Accessibility review · User testing interpretation","rgba(52,211,153,0.06)","#34d399"]].map(([label,items,bg,c],i) => (
-              <div key={i} className="rounded-2xl border border-border p-4" style={{ background:bg as string }}>
-                <div className="text-[9px] font-medium uppercase tracking-widest mb-3" style={{ color:c as string, fontFamily:"'JetBrains Mono',monospace" }}>{label}</div>
-                {(items as string).split(" · ").map(item => <div key={item} className="flex items-center gap-1.5 mb-1.5"><div className="w-1 h-1 rounded-full" style={{ background:c as string }} /><span className="text-[10px] text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>{item}</span></div>)}
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      {cs("research", "02", "Research Phase",
-        phaseCard("Phase 01","Research & Synthesis","Dovetail AI · Claude · Otter.ai",
-          "500 interviews took 3 weeks to manually code and synthesise into themes. Each research round had a 4-week lag before insights reached the design team.",
-          "AI clusters interview recordings into themes in hours. Claude generates synthesis memos from transcripts. Research insights reach the team within 48 hours of the final session.",
-          "70%","#60a5fa")
-      )}
-
-      {cs("ideation", "03", "Ideation Phase",
-        phaseCard("Phase 02","Concept Ideation","Midjourney · FigJam AI · Claude",
-          "A typical ideation sprint produced 8–12 concepts over 3 days. Teams often converged on familiar solutions due to time pressure and cognitive load.",
-          "AI-assisted brainstorming generates 40+ divergent concept directions in 2 hours. Teams select and develop the most promising 5–8, spending human energy on refinement and judgment.",
-          "60%","#a78bfa")
-      )}
-
-      {cs("design", "04", "Design Phase",
-        phaseCard("Phase 03","UI Design & Prototyping","Figma AI · V0 · Cursor",
-          "Each screen required manual component assembly, copy writing, and state definition. Complex flows took 2–3 days per designer.",
-          "Figma AI suggests component variants from existing library. V0 scaffolds interactive prototypes from wireframes. Designers focus on judgment calls, not assembly.",
-          "40%","#34d399")
-      )}
-
-      {cs("documentation", "05", "Documentation",
-        phaseCard("Phase 04","Component Documentation","Claude · Supernova · Custom GPT",
-          "Each component required 4 hours of documentation: usage guidelines, do/don't examples, prop tables, and accessibility notes — written manually by designers.",
-          "Claude generates first-draft documentation from component specs and design rationale notes. Designers review and refine in 45 minutes instead of 4 hours.",
-          "75%","#f59e0b")
-      )}
-
-      {cs("handoff", "06", "Developer Handoff",
-        phaseCard("Phase 05","Engineering Handoff","Copilot · Axe Script · Style Dictionary AI",
-          "Handoff required manual annotation of spacing, states, interactions, and accessibility notes — often missed or inconsistent, causing engineering re-work.",
-          "Automated annotation scripts flag missing states and accessibility gaps before handoff. Copilot generates Storybook stories from Figma specs. Zero manual ARIA labelling.",
-          "65%","#fb7185")
-      )}
-
-      {cs("optimisation", "07", "Optimisation",
-        phaseCard("Phase 06","Testing & Optimisation","Maze AI · Hotjar AI · Lookback",
-          "Usability test analysis required 2 days of manual session review, note-taking, and pattern identification across 8–10 participant recordings.",
-          "AI-generated session summaries and clip highlights. Maze AI identifies task failure patterns and suggests design improvements. Analysis time cut from 2 days to 4 hours.",
-          "50%","#c084fc")
-      )}
-
-      {cs("adoption", "08", "Team Adoption",
-        <div className="space-y-3">
-          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
-            Rolling out 12 AI tools across a 60-person org required a structured change management approach — not a mandate. The adoption model moved in three phases.
-          </p>
-          {[
-            { phase:"Pilot · Weeks 1–4", who:"4 volunteers across research, product design, and systems", goal:"Identify friction points, document time savings, gather qualitative feedback before wider rollout.", status:"Complete" },
-            { phase:"Early Adopters · Weeks 5–12", who:"20% of org — self-selected from pilot feedback sessions", goal:"Scale usage, develop internal playbooks, create training resources from real workflows.", status:"Complete" },
-            { phase:"Org-wide · Weeks 13–24", who:"Full 60-person design organisation", goal:"Mandatory training programme (4 hours), tool access provisioned, weekly AI office hours launched.", status:"Complete" },
-          ].map((p, i) => (
-            <div key={i} className="rounded-2xl border border-border p-5 flex gap-5 hover:border-white/14 transition-colors" style={{ background:"rgba(255,255,255,0.02)" }}>
-              <div className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-[10px] font-bold" style={{ background:`${accent}15`, color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</div>
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-1.5 flex-wrap"><span className="text-sm font-bold text-foreground/85" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</span><span className="text-[9px] px-2 py-0.5 rounded-full border" style={{ color:"#34d399", borderColor:"#34d39940", background:"rgba(52,211,153,0.08)", fontFamily:"'JetBrains Mono',monospace" }}>{p.status}</span></div>
-                <div className="text-[10px] text-muted-foreground/40 mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{p.who}</div>
-                <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.goal}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {cs("results", "09", "Results",
-        <>
-          <AIProcessFlow />
-          <div className="mt-6 mb-8"><AIToolMatrix /></div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-            {[["60%","Documentation time saved","Across all components and patterns","#a78bfa"],["10×","Concepts explored per sprint","vs. pre-AI ideation sessions","#60a5fa"],["75%","Faster research synthesis","48hr insights vs. 2-week lag","#34d399"],["80%","Less handoff rework","Engineering flag rate post-AI review","#f59e0b"],["45%","Faster time-to-prototype","Interactive prototype per screen","#fb7185"],["3×","More edge cases covered","AI flags missing states pre-review","#c084fc"]].map(([v,l,s,c],i) => (
-              <div key={i} className="rounded-2xl border border-border p-5 relative overflow-hidden hover:border-white/14 transition-colors" style={{ background:`${c}06` }}>
-                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${c}50,transparent)` }} />
-                <div className="text-2xl font-bold mb-1" style={{ color:c as string, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{v}</div>
-                <div className="text-xs font-semibold text-foreground/80 mb-0.5" style={{ fontFamily:"'Inter',sans-serif" }}>{l}</div>
-                <div className="text-[10px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{s}</div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 pt-10 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div><p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Want to explore AI integration for your design org?</p></div>
-            <div className="flex gap-3"><button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button><button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }} className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90" style={{ background:`linear-gradient(135deg,${accent},#d97706)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px ${accent}30` }}>Get in Touch</button></div>
-          </div>
-        </>
-      )}
-    </BaseCaseStudy>
-  );
-}
 
 /* ════════════════════════════════════════════
    CAREER JOURNEY PAGE
@@ -2839,7 +2120,7 @@ const CAREER_MILESTONES_FULL = [
     period: "2024 – Present", role: "Associate Manager – User Experience Design", company: "Bounteous",
     color: "#a78bfa", rgb: "167,139,250", icon: Cpu,
     focus: ["Enterprise UX","UX Strategy","Design Systems","AI-Augmented UX","Leadership","Mentoring"],
-    projects: ["ARCONE Enterprise Platform","Enterprise Experience Design System","Nestlé Coffee Partners","UX Audits","AI Workflows"],
+    projects: ["ARCONE Enterprise Platform","Enterprise Design System","Nestlé Coffee Partners","UX Audits","AI Workflows"],
     lesson: "Leadership is about enabling teams to succeed — not making every design decision yourself.",
     active: true,
   },
@@ -2919,47 +2200,18 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      {/* Global navigation */}
+      <GlobalNav accentColor="#a78bfa" progress={progress} />
 
-      {/* Sticky header */}
-      <div className="fixed top-0 left-0 right-0 z-50 border-b border-border"
-        style={{ background: "rgba(9,9,11,0.92)", backdropFilter: "blur(20px)" }}>
-        <div className="absolute bottom-0 left-0 h-[1px] transition-all duration-150"
-          style={{ width: `${progress}%`, background: "linear-gradient(90deg,#7c3aed,#a78bfa)" }} />
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center gap-4">
-          <button onClick={onBack}
-            className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
-            style={{ fontFamily: "'Inter',sans-serif" }}>
-            <ArrowRight size={12} className="rotate-180" />Portfolio
-          </button>
-          <div className="w-px h-4 bg-border shrink-0" />
-          <span className="text-xs font-semibold text-foreground/80 truncate" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>
-            Career Journey
-          </span>
-          <div className="ml-auto hidden lg:flex items-center gap-1">
-            {CAREER_TOC.slice(0, 6).map(t => (
-              <button key={t.id} onClick={() => scrollTo(t.id)}
-                className="px-2.5 py-1 text-[10px] rounded-lg transition-all duration-200"
-                style={{ fontFamily: "'JetBrains Mono',monospace", color: active === t.id ? "#a78bfa" : "rgba(236,236,236,0.35)", background: active === t.id ? "rgba(167,139,250,0.08)" : "transparent" }}>
-                {t.label}
-              </button>
-            ))}
-            <span className="text-muted-foreground/30 text-xs px-1">···</span>
-          </div>
-          <button className="lg:hidden ml-auto p-1.5 text-muted-foreground" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile TOC */}
+      {/* Mobile section TOC */}
       {menuOpen && (
         <div className="fixed top-14 left-0 right-0 z-40 border-b border-border lg:hidden"
-          style={{ background: "rgba(9,9,11,0.97)", backdropFilter: "blur(20px)" }}>
+          style={{ background: "var(--drawer-bg)", backdropFilter: "blur(20px)" }}>
           <div className="max-w-7xl mx-auto px-6 py-4 grid grid-cols-2 gap-1">
             {CAREER_TOC.map(t => (
               <button key={t.id} onClick={() => scrollTo(t.id)}
-                className="text-left px-3 py-2 text-xs rounded-lg hover:bg-white/5 transition-colors"
-                style={{ color: active === t.id ? "#a78bfa" : "rgba(236,236,236,0.5)", fontFamily: "'Inter',sans-serif" }}>
+                className="text-left px-3 py-2 text-xs rounded-lg hover:bg-muted/60 transition-colors text-muted-foreground"
+                style={{ fontFamily: "'Inter',sans-serif" }}>
                 {t.label}
               </button>
             ))}
@@ -2967,11 +2219,16 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
         </div>
       )}
 
+      {/* Breadcrumb */}
+      <div className="pt-16">
+        <Breadcrumb accentColor="#a78bfa" />
+      </div>
+
       {/* Hero */}
-      <div className="pt-14 relative overflow-hidden">
+      <div className="relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 opacity-[0.03]"
-            style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+            style={{ backgroundImage: "linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
           <div className="absolute top-0 left-1/4 w-96 h-96"
             style={{ background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)", filter: "blur(48px)" }} />
         </div>
@@ -3013,9 +2270,9 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
                   <div className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center mb-2"
                     style={{ background: i === 5 ? "linear-gradient(135deg,rgba(167,139,250,0.25),rgba(124,58,237,0.15))" : `rgba(255,255,255,${0.02+i*0.01})`, border: `1px solid ${i === 5 ? "rgba(167,139,250,0.5)" : `rgba(255,255,255,${0.06+i*0.02})`}`, boxShadow: i === 5 ? "0 0 16px rgba(167,139,250,0.25)" : "none" }}>
                     {i === 5 && <div className="absolute inset-0 rounded-full animate-ping" style={{ background: "rgba(167,139,250,0.15)", animationDuration: "2.4s" }} />}
-                    <span className="relative text-[8px] font-bold" style={{ color: i === 5 ? "#a78bfa" : `rgba(236,236,236,${0.3+i*0.12})`, fontFamily: "'JetBrains Mono',monospace" }}>{yr}</span>
+                    <span className="relative text-[8px] font-bold" style={{ color: i === 5 ? "#a78bfa" : "var(--muted-foreground)", fontFamily: "'JetBrains Mono',monospace" }}>{yr}</span>
                   </div>
-                  <span className="text-[8px] leading-tight" style={{ color: i === 5 ? "rgba(167,139,250,0.7)" : `rgba(236,236,236,${0.25+i*0.1})`, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{lbl}</span>
+                  <span className="text-[8px] leading-tight" style={{ color: i === 5 ? "rgba(167,139,250,0.7)" : "var(--muted-foreground)", fontFamily: "'Bricolage Grotesque',sans-serif" }}>{lbl}</span>
                 </motion.div>
               ))}
             </div>
@@ -3035,8 +2292,8 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
                 {CAREER_TOC.map(t => (
                   <button key={t.id} onClick={() => scrollTo(t.id)}
                     className="w-full text-left px-3 py-2 rounded-lg text-xs transition-all duration-200 flex items-center gap-2.5"
-                    style={{ fontFamily: "'Inter',sans-serif", color: active === t.id ? "#ececec" : "rgba(236,236,236,0.35)", background: active === t.id ? "rgba(167,139,250,0.07)" : "transparent" }}>
-                    <div className="w-1 h-1 rounded-full shrink-0" style={{ background: active === t.id ? "#a78bfa" : "rgba(255,255,255,0.15)" }} />
+                    style={{ fontFamily: "'Inter',sans-serif", color: active === t.id ? "var(--foreground)" : "var(--text-alpha-35))", background: active === t.id ? "rgba(167,139,250,0.07)" : "transparent" }}>
+                    <div className="w-1 h-1 rounded-full shrink-0" style={{ background: active === t.id ? "#a78bfa" : "var(--text-alpha-15)" }} />
                     {t.label}
                   </button>
                 ))}
@@ -3103,7 +2360,7 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
 
                         {/* Card */}
                         <div className="flex-1 rounded-[20px] border overflow-hidden transition-all duration-300 hover:border-white/14"
-                          style={{ borderColor: (m as any).active ? `${m.color}35` : "rgba(255,255,255,0.07)", background: (m as any).active ? `linear-gradient(135deg,rgba(${m.rgb},0.06) 0%,rgba(17,17,20,0.4) 60%)` : "#111114" }}>
+                          style={{ borderColor: (m as any).active ? `${m.color}35` : "var(--border)", background: (m as any).active ? `linear-gradient(135deg,rgba(${m.rgb},0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` : "var(--elevated)" }}>
                           {(m as any).active && <div className="h-px" style={{ background: `linear-gradient(90deg,transparent,${m.color}55,transparent)` }} />}
                           <div className="p-6 md:p-8">
                             <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -3123,7 +2380,7 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
                                 <div className="flex flex-wrap gap-1.5">
                                   {m.focus.map(f => (
                                     <span key={f} className="text-[10px] px-2 py-0.5 rounded-md border border-border text-muted-foreground/55"
-                                      style={{ fontFamily: "'JetBrains Mono',monospace", background: "rgba(255,255,255,0.02)" }}>{f}</span>
+                                      style={{ fontFamily: "'JetBrains Mono',monospace", background: "var(--overlay-xs)" }}>{f}</span>
                                   ))}
                                 </div>
                               </div>
@@ -3212,7 +2469,7 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
                         {(l as any).active && <div className="absolute inset-0 rounded-full animate-ping" style={{ background: `${l.color}15`, animationDuration: "2.4s" }} />}
                         <span className="relative text-[8px] font-bold" style={{ color: l.color, fontFamily: "'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</span>
                       </div>
-                      <div className="text-[10px] font-bold mb-1 leading-tight" style={{ color: (l as any).active ? l.color : `rgba(236,236,236,${0.4+i*0.1})`, fontFamily: "'Bricolage Grotesque',sans-serif" }}>{l.stage}</div>
+                      <div className="text-[10px] font-bold mb-1 leading-tight" style={{ color: (l as any).active ? l.color : "var(--muted-foreground)", fontFamily: "'Bricolage Grotesque',sans-serif" }}>{l.stage}</div>
                       <div className="text-[8px] text-muted-foreground/35 leading-tight hidden sm:block" style={{ fontFamily: "'Inter',sans-serif" }}>{l.desc}</div>
                     </motion.div>
                   ))}
@@ -3305,7 +2562,7 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
             {/* 09 — Final Reflection */}
             <CJSection id="reflection" n="09" label="If I Could Start Again...">
               <div className="rounded-[20px] border border-border p-8 lg:p-14 mb-12 relative overflow-hidden"
-                style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.06) 0%,rgba(17,17,20,0) 60%)" }}>
+                style={{ background: "linear-gradient(135deg,rgba(124,58,237,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)" }}>
                 <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.5),transparent)" }} />
                 <div className="absolute top-6 left-7 text-[100px] font-bold leading-none pointer-events-none select-none" style={{ color: "rgba(167,139,250,0.05)", fontFamily: "'Bricolage Grotesque',sans-serif" }}>"</div>
                 <div className="relative max-w-2xl">
@@ -3320,7 +2577,7 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
 
               {/* Final CTA */}
               <div className="rounded-[20px] border border-border p-8 lg:p-10 relative overflow-hidden"
-                style={{ background: "rgba(255,255,255,0.015)" }}>
+                style={{ background: "var(--overlay-xs)" }}>
                 <h3 className="text-2xl font-bold text-foreground mb-3" style={{ fontFamily: "'Bricolage Grotesque',sans-serif" }}>
                   {"Let's Build What's Next"}
                 </h3>
@@ -3350,6 +2607,721 @@ export function CareerJourneyPage({ onBack, onNavigate }: { onBack: () => void; 
           </div>
         </div>
       </div>
+      {/* Continue exploring */}
+      <ContinueExploring accentColor="#a78bfa" />
     </div>
+  );
+}
+
+/* ════════════════════════════════════════════
+   CASE STUDY — ClarityTTS Travel Platform
+════════════════════════════════════════════ */
+
+const CLARITY_TOC = [
+  { id: "challenge",  label: "Business Challenge" },
+  { id: "approach",   label: "Strategic Approach" },
+  { id: "solution",   label: "Platform Solution" },
+  { id: "impact",     label: "Business Impact" },
+  { id: "reflection", label: "Reflection" },
+];
+
+function ClarityEcosystem() {
+  const layers = [
+    { label: "Traveler",            sub: "End customers booking travel experiences",                         color: "#06b6d4", rgb: "6,182,212" },
+    { label: "Travel Agency",       sub: "Agents and enterprise customers using the platform",              color: "#0ea5e9", rgb: "14,165,233" },
+    { label: "ClarityTTS Platform", sub: "Unified Travel SaaS — one booking engine, all products",         color: "#06b6d4", rgb: "6,182,212" },
+    { label: "Travel Products",     sub: "Flights · Hotels · Car Rentals · Activities · Insurance · Packages", color: "#67e8f9", rgb: "103,232,249" },
+    { label: "Unified Checkout",    sub: "Single payment flow across all travel products and combinations", color: "#06b6d4", rgb: "6,182,212" },
+    { label: "Booking Confirmation", sub: "Itinerary, vouchers, and post-booking management",              color: "#34d399", rgb: "52,211,153" },
+  ];
+  return (
+    <div className="rounded-[20px] border border-border overflow-hidden" style={{ background: "var(--diagram-bg)" }}>
+      <div className="relative p-6 lg:p-8">
+        <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Platform Architecture</div>
+        <div className="text-sm font-bold text-foreground/80 mb-5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>ClarityTTS · Unified Travel SaaS Ecosystem</div>
+        <div className="space-y-2">
+          {layers.map((l, i) => (
+            <motion.div key={i} initial={{ opacity:0, x:-8 }} whileInView={{ opacity:1, x:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.07, duration:0.4, ease:[0.25,0.1,0.25,1] }}
+              className="flex items-center gap-4">
+              <div className="flex flex-col items-center" style={{ minWidth:12 }}>
+                {i > 0 && <div className="w-px h-3 mb-1" style={{ background:`rgba(${l.rgb},0.4)` }} />}
+                <div className="w-2.5 h-2.5 rounded-full" style={{ background:l.color, boxShadow:`0 0 6px ${l.color}50` }} />
+              </div>
+              <div className="flex-1 rounded-xl border p-3.5" style={{ borderColor:`rgba(${l.rgb},0.25)`, background:`rgba(${l.rgb},0.05)` }}>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span className="text-sm font-bold shrink-0" style={{ color:l.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{l.label}</span>
+                  <span className="hidden sm:block text-muted-foreground/20">·</span>
+                  <span className="text-[10px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{l.sub}</span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ClarityBookingFlow() {
+  const steps = [
+    { step:"Search",       desc:"Fast multi-product search with intelligent filtering",             color:"#06b6d4" },
+    { step:"Compare",      desc:"Clear comparison across options with consistent UI patterns",      color:"#0ea5e9" },
+    { step:"Select",       desc:"Single-click selection with contextual recommendations",           color:"#38bdf8" },
+    { step:"Customize",    desc:"Add-ons, upgrades, and ancillary products at the right moment",   color:"#67e8f9" },
+    { step:"Checkout",     desc:"Unified payment flow for all products in one transaction",         color:"#34d399" },
+    { step:"Confirmation", desc:"Instant itinerary, vouchers, and booking management",             color:"#34d399" },
+  ];
+  return (
+    <div className="rounded-[20px] border border-border p-6 lg:p-8" style={{ background:"var(--diagram-bg)" }}>
+      <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>
+        Universal Booking Flow · Applied across every module
+      </div>
+      <div className="relative">
+        <div className="absolute hidden sm:block top-5 left-5 right-5 h-px" style={{ background:"linear-gradient(90deg,rgba(6,182,212,0.3),rgba(52,211,153,0.7))" }} />
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-0 relative">
+          {steps.map((s, i) => (
+            <motion.div key={i} initial={{ opacity:0, y:8 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.08, duration:0.4, ease:[0.25,0.1,0.25,1] }}
+              className="flex flex-col items-center text-center sm:px-2 group cursor-default">
+              <div className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110"
+                style={{ background:`${s.color}15`, border:`1px solid ${s.color}45`, boxShadow:i===5?`0 0 14px ${s.color}25`:"none" }}>
+                <span className="text-[8px] font-bold" style={{ color:s.color, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</span>
+              </div>
+              <div className="text-[10px] font-bold mb-1" style={{ color:s.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{s.step}</div>
+              <div className="text-[8px] text-muted-foreground/40 leading-tight hidden sm:block" style={{ fontFamily:"'Inter',sans-serif" }}>{s.desc}</div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CaseStudyClarity({ onBack }: { onBack: () => void }) {
+  const accent = "#06b6d4";
+  const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
+
+  const MODULES = [
+    { name:"Flights",           challenge:"Multiple GDS and supplier feeds with inconsistent data formats.", solution:"Unified search results with standardised comparison UI and real-time availability.",     value:"Faster search completion and improved booking confidence.", color:accent },
+    { name:"Hotels",            challenge:"Complex room type structures, rate plans, and availability logic.", solution:"Simplified room selection with clear pricing, amenities, and visual hierarchy.",          value:"Reduced decision time and increased average booking value.", color:"#0ea5e9" },
+    { name:"Car Rentals",       challenge:"Fragmented supplier inventory with unclear pickup/drop-off logic.",  solution:"Clear location mapping, vehicle comparison, and transparent pricing model.",             value:"Improved clarity for agency operators and end customers.", color:"#38bdf8" },
+    { name:"Activities",        challenge:"Unstructured activity data with limited search and categorisation.", solution:"Consistent activity cards with category filters, duration, and highlight tags.",         value:"Increased ancillary revenue through better discovery.", color:"#67e8f9" },
+    { name:"Travel Insurance",   challenge:"Complex product options poorly integrated into the booking flow.",  solution:"Contextual insurance recommendations presented at the right booking stage.",              value:"18% increase in ancillary revenue from insurance add-ons.", color:"#34d399" },
+    { name:"Dynamic Packages",   challenge:"Multi-product combinations with complex pricing and availability.", solution:"Step-by-step package builder with live pricing and real-time inventory validation.",     value:"New high-value product category enabling bundled travel sales.", color:"#a78bfa" },
+  ];
+
+  const IMPACT = [
+    { value:"40%",   label:"Faster Booking Completion",  sub:"Reduced average time-to-book across all products",             color:accent,   rgb:"6,182,212" },
+    { value:"10+",   label:"Countries Onboarded",         sub:"Platform adopted by agencies globally",                       color:"#0ea5e9", rgb:"14,165,233" },
+    { value:"18%",   label:"Ancillary Revenue Growth",    sub:"Insurance and add-on sales through contextual UX",           color:"#34d399", rgb:"52,211,153" },
+    { value:"↑",     label:"Agent Satisfaction",          sub:"Positive feedback on workflow clarity from operators",        color:"#38bdf8", rgb:"56,189,248" },
+    { value:"↓",     label:"Booking Errors",              sub:"Fewer errors due to consistent UX patterns",                 color:"#a78bfa", rgb:"167,139,250" },
+    { value:"↑",     label:"Customer Satisfaction",       sub:"Improved traveler experience through unified journeys",       color:"#f59e0b", rgb:"245,158,11" },
+  ];
+
+  return (
+    <BaseCaseStudy onBack={onBack} num="03" accentColor={accent}
+      title="ClarityTTS" titleHighlight="Travel Platform"
+      description="Designing a unified Travel SaaS platform that simplified complex booking experiences across flights, hotels, car rentals, activities, travel insurance, and dynamic travel packages."
+      toc={CLARITY_TOC}
+      meta={[
+        { label: "Role",     value: "UX Designer · Product Owner · UX Strategy" },
+        { label: "Timeline", value: "12 Months · 2019–2024" },
+        { label: "Platform", value: "Enterprise Travel SaaS" },
+        { label: "Users",    value: "Travel Agencies · Enterprise Customers · Travelers" },
+        { label: "Modules",  value: "Flights · Hotels · Car Rentals · Activities · Insurance · Packages" },
+        { label: "Focus",    value: "Product Strategy · Information Architecture · Booking Experience" },
+      ]}
+      heroVisual={<VisualTravelPlatform accent={accent} />}
+    >
+
+      {/* ── 01 BUSINESS CHALLENGE ── */}
+      {cs("challenge", "01", "Business Challenge",
+        <>
+          <div className="rounded-[20px] border p-6 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
+            <p className="text-base font-medium text-foreground/85 leading-[1.65]" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              Travel booking is naturally fragmented. Agencies switched between multiple supplier systems while customers expected one seamless experience. The challenge was to create a single unified platform capable of supporting six distinct travel products through one consistent booking journey.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            {[
+              { severity:"Critical", label:"Fragmented supplier systems",  desc:"Six travel product types, each with different data structures, availability logic, and supplier APIs requiring separate tools.", c:"#fb7185" },
+              { severity:"Critical", label:"Multiple booking workflows",   desc:"No shared interaction model — agencies had to relearn processes for each booking type, increasing errors and training time.", c:"#f59e0b" },
+              { severity:"High",     label:"Limited cross-selling",        desc:"Disconnected systems made it impossible to recommend complementary products at the right moment in the journey.", c:accent },
+            ].map((p, i) => (
+              <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.08, duration:0.45, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:"var(--overlay-xs)" }}>
+                <div className="flex items-center gap-2 mb-3"><div className="w-2 h-2 rounded-full" style={{ background:p.c }} /><span className="text-[9px] font-semibold uppercase tracking-widest" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.severity}</span></div>
+                <p className="text-sm font-bold text-foreground/85 mb-1.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.label}</p>
+                <p className="text-[11px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <CSAccordion label="Full Challenge Analysis" accent={accent}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { t:"Fragmented supplier systems",    d:"Six travel product types each with different data structures, APIs, and availability logic.", c:"#fb7185" },
+                { t:"Multiple booking workflows",     d:"No shared interaction model across product types — agencies had to relearn processes for each booking.", c:"#fb7185" },
+                { t:"Inconsistent experiences",       d:"Different UI patterns, terminology, and flows created confusion and increased support dependency.", c:"#f59e0b" },
+                { t:"Limited cross-selling",          d:"No contextual product recommendations — agencies missed high-value opportunities at key decision points.", c:"#f59e0b" },
+                { t:"Slow booking process",           d:"Multi-system workflows required manual data re-entry and context switching, extending average booking time.", c:accent },
+                { t:"Complex administration",         d:"Booking management, amendments, and supplier management required separate administrative tools.", c:accent },
+                { t:"Multi-currency support",         d:"Agencies operated across markets with different currency requirements and supplier pricing models.", c:"#38bdf8" },
+                { t:"Multi-language support",         d:"Platform needed to serve agencies and travelers across multiple languages and regional content requirements.", c:"#38bdf8" },
+              ].map((p, i) => (
+                <div key={i} className="rounded-xl border border-border p-4" style={{ background:"var(--overlay-xs)" }}>
+                  <div className="flex items-center gap-2 mb-1.5"><div className="w-1.5 h-1.5 rounded-full" style={{ background:p.c }} /></div>
+                  <p className="text-xs font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</p>
+                  <p className="text-[10px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.d}</p>
+                </div>
+              ))}
+            </div>
+          </CSAccordion>
+        </>
+      )}
+
+      {/* ── 02 STRATEGIC APPROACH ── */}
+      {cs("approach", "02", "Strategic Approach",
+        <>
+          <div className="rounded-[20px] border border-border p-8 mb-6 relative overflow-hidden" style={{ background:`linear-gradient(135deg,rgba(6,182,212,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
+            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-4" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Platform Vision</div>
+            <p className="text-xl md:text-2xl font-bold text-foreground/90 leading-[1.25] mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              One booking language. Six travel products. Zero relearning.
+            </p>
+            <p className="text-sm text-muted-foreground/60 leading-relaxed max-w-xl" style={{ fontFamily:"'Inter',sans-serif" }}>
+              The strategic goal was to establish one universal booking model across every travel product type — so agents and travelers could apply the same knowledge regardless of what they were booking.
+            </p>
+          </div>
+
+          <div className="mb-5">
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Six Strategic Pillars</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[
+                { n:"01", t:"Unified Booking Experience", c:accent },
+                { n:"02", t:"Operational Efficiency",     c:"#0ea5e9" },
+                { n:"03", t:"Consistent Interactions",    c:"#38bdf8" },
+                { n:"04", t:"Scalable Architecture",      c:"#67e8f9" },
+                { n:"05", t:"Contextual Cross-Selling",   c:"#34d399" },
+                { n:"06", t:"Flexible Multi-tenant SaaS", c:"#a78bfa" },
+              ].map((p, i) => (
+                <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border p-3" style={{ background:`${p.c}06` }}>
+                  <span className="text-[9px] font-bold shrink-0" style={{ color:p.c, fontFamily:"'JetBrains Mono',monospace" }}>{p.n}</span>
+                  <span className="text-xs font-semibold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.t}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mb-5"><ClarityEcosystem /></div>
+
+          <CSAccordion label="Research Insights & Strategy Details" accent={accent}>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { method:"Stakeholder Interviews", desc:"Sessions with product owners, travel SMEs, and agency operators to map workflows and identify pain points.", color:accent },
+                  { method:"User Interviews",        desc:"Moderated sessions with travel agents to understand booking workflows, mental models, and friction points.", color:"#0ea5e9" },
+                  { method:"Competitor Analysis",    desc:"Analysis of leading Travel SaaS platforms to identify UX patterns, booking flows, and cross-selling approaches.", color:"#38bdf8" },
+                ].map((r, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4" style={{ background:`${r.color}06` }}>
+                    <div className="text-[9px] font-medium uppercase tracking-widest mb-2" style={{ color:r.color, fontFamily:"'JetBrains Mono',monospace" }}>{r.method}</div>
+                    <p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{r.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-xl border border-border p-4" style={{ background:`${accent}05` }}>
+                <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Key Insights</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { n:"01", insight:"Search speed directly influences platform adoption — agents abandon slow systems within seconds." },
+                    { n:"02", insight:"Consistent booking patterns reduce training time — a shared interaction model is the single biggest efficiency gain." },
+                    { n:"03", insight:"Cross-selling succeeds only when contextual — untimely recommendations are ignored or create friction." },
+                    { n:"04", insight:"Agencies require branding flexibility, localisation, and multi-currency support as non-negotiable SaaS requirements." },
+                  ].map((k, i) => (
+                    <div key={i} className="flex gap-3">
+                      <span className="text-[10px] font-bold shrink-0 mt-0.5" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{k.n}</span>
+                      <p className="text-[10px] text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{k.insight}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </CSAccordion>
+        </>
+      )}
+
+      {/* ── 03 PLATFORM SOLUTION ── */}
+      {cs("solution", "03", "Platform Solution",
+        <>
+          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
+            The core architectural decision was to establish one universal booking flow applied consistently across every travel product. Agents and travelers apply the same knowledge regardless of what they're booking.
+          </p>
+
+          <div className="mb-5"><ClarityBookingFlow /></div>
+
+          {/* Module summary — compact */}
+          <div className="mb-5">
+            <div className="text-[9px] text-muted-foreground/35 uppercase tracking-widest mb-3" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Six Travel Modules</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {MODULES.map((m, i) => (
+                <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border p-3" style={{ background:`${m.color}06`, borderColor:`${m.color}25` }}>
+                  <div className="w-2 h-2 rounded-full shrink-0" style={{ background:m.color }} />
+                  <div>
+                    <div className="text-xs font-bold" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.name}</div>
+                    <div className="text-[8px] text-muted-foreground/40 leading-tight" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{m.value}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <CSAccordion label="Module Details — Challenge, Solution & Business Value" accent={accent}>
+              <div className="space-y-2">
+                {MODULES.map((m, i) => (
+                  <div key={i} className="rounded-xl border border-border overflow-hidden">
+                    <div className="px-4 py-2 border-b border-border" style={{ background:`${m.color}08` }}>
+                      <span className="text-xs font-bold" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.name}</span>
+                    </div>
+                    <div className="grid grid-cols-3 divide-x divide-border">
+                      <div className="p-3"><div className="text-[7px] text-muted-foreground/30 uppercase mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Challenge</div><p className="text-[9px] text-muted-foreground/50" style={{ fontFamily:"'Inter',sans-serif" }}>{m.challenge}</p></div>
+                      <div className="p-3"><div className="text-[7px] text-muted-foreground/30 uppercase mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Solution</div><p className="text-[9px] text-muted-foreground/55" style={{ fontFamily:"'Inter',sans-serif" }}>{m.solution}</p></div>
+                      <div className="p-3" style={{ background:`${m.color}05` }}><div className="text-[7px] uppercase mb-1" style={{ color:m.color, fontFamily:"'JetBrains Mono',monospace" }}>Business Value</div><p className="text-[9px]" style={{ color:`${m.color}90`, fontFamily:"'JetBrains Mono',monospace" }}>{m.value}</p></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Key Design Decisions & Rationale" accent={accent}>
+              <div className="space-y-3">
+                {[
+                  { d:"Shared booking patterns across all modules",       r:"One universal booking model reduced learning time for agents and created a cohesive experience for travelers.", out:"Agencies onboarded faster with significantly less training." },
+                  { d:"Contextual cross-selling integration",             r:"Ancillary recommendations appear at the optimal moment — after selection, before payment — avoiding premature interruptions.", out:"18% increase in ancillary revenue through insurance and add-ons." },
+                  { d:"Modular platform architecture",                    r:"Each travel product is a self-contained module following the universal interface. New types can be added without redesigning existing modules.", out:"Platform scalability supported business growth into new markets." },
+                ].map((d, i) => (
+                  <div key={i} className="rounded-xl border border-border p-4 grid grid-cols-12 gap-4" style={{ background:"var(--overlay-xs)" }}>
+                    <div className="col-span-12 md:col-span-4"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Decision</div><p className="text-xs font-bold text-foreground/80" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{d.d}</p></div>
+                    <div className="col-span-12 md:col-span-5"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Rationale</div><p className="text-[10px] text-muted-foreground/55 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{d.r}</p></div>
+                    <div className="col-span-12 md:col-span-3"><div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-1" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Outcome</div><p className="text-[9px] leading-relaxed" style={{ color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{d.out}</p></div>
+                  </div>
+                ))}
+              </div>
+            </CSAccordion>
+
+            <CSAccordion label="Collaboration Process" accent={accent}>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widest mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Teams</div>
+                  {["Product Managers","Travel Domain SMEs","Engineering Teams","Quality Assurance","Business Stakeholders","UX Team"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:accent }} />{s}</div>
+                  ))}
+                </div>
+                <div>
+                  <div className="text-[8px] text-muted-foreground/35 uppercase tracking-widests mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Activities</div>
+                  {["Discovery workshops with travel SMEs","Sprint reviews and iterative delivery","Usability validation with agency users","Design critiques and pattern reviews","Stakeholder alignment sessions","Cross-functional handoff and QA reviews"].map(s => (
+                    <div key={s} className="flex items-center gap-2 text-[11px] text-muted-foreground/55 mb-1.5" style={{ fontFamily:"'Inter',sans-serif" }}><div className="w-1 h-1 rounded-full shrink-0" style={{ background:"#38bdf8" }} />{s}</div>
+                  ))}
+                </div>
+              </div>
+            </CSAccordion>
+          </div>
+        </>
+      )}
+
+      {/* ── 04 BUSINESS IMPACT ── */}
+      {cs("impact", "04", "Business Impact",
+        <>
+          <p className="text-[15px] text-muted-foreground leading-[1.8] max-w-2xl mb-6" style={{ fontFamily:"'Inter',sans-serif" }}>
+            ClarityTTS delivered measurable outcomes across booking efficiency, agency adoption, and revenue performance.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {IMPACT.map((m, i) => (
+              <motion.div key={i} initial={{ opacity:0, scale:0.96 }} whileInView={{ opacity:1, scale:1 }} viewport={{ once:true, margin:"-20px" }} transition={{ duration:0.4, delay:i*0.07, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-[20px] border border-border p-6 relative overflow-hidden hover:border-white/14 transition-colors" style={{ background:`rgba(${m.rgb},0.05)` }}>
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${m.color}55,transparent)` }} />
+                <div className="text-3xl font-bold mb-2" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.value}</div>
+                <div className="text-xs font-semibold text-foreground/80 mb-0.5" style={{ fontFamily:"'Inter',sans-serif" }}>{m.label}</div>
+                <div className="text-[10px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{m.sub}</div>
+              </motion.div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* ── 05 REFLECTION ── */}
+      {cs("reflection", "05", "Reflection",
+        <>
+          <div className="rounded-[20px] border border-border p-8 lg:p-12 mb-8 relative overflow-hidden"
+            style={{ background:`linear-gradient(135deg,rgba(6,182,212,0.06) 0%,var(--dark-gradient,rgba(0,0,0,0)) 60%)` }}>
+            <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${accent}50,transparent)` }} />
+            <div className="relative max-w-2xl">
+              <blockquote className="text-lg md:text-xl font-semibold text-foreground/88 leading-[1.35] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+                "Designing ClarityTTS reinforced that simplifying complexity creates more value than adding functionality. By creating one consistent booking language across multiple travel products, we built a platform that improved operational efficiency, supported business growth, and delivered intuitive experiences for both travel professionals and travelers."
+              </blockquote>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-border">
+            <div>
+              <p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Interested in enterprise SaaS UX?</p>
+              <p className="text-xs text-muted-foreground/45" style={{ fontFamily:"'Inter',sans-serif" }}>Available for UX leadership, advisory, and speaking.</p>
+            </div>
+            <div className="flex gap-3 shrink-0">
+              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground hover:border-white/20 transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back to Portfolio</button>
+              <button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }}
+                className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90"
+                style={{ background:`linear-gradient(135deg,${accent},#0284c7)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px ${accent}30` }}>
+                Get in Touch
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+    </BaseCaseStudy>
+  );
+}
+
+/* ════════════════════════════════════════════
+   CASE STUDY — UX Leadership & Design Ops
+════════════════════════════════════════════ */
+
+const LEADERSHIP_TOC = [
+  { id: "leadership",    label: "Team Leadership" },
+  { id: "mentoring",     label: "Mentoring" },
+  { id: "reviews",       label: "Design Reviews" },
+  { id: "governance",    label: "Governance" },
+  { id: "delivery",      label: "Delivery Framework" },
+  { id: "impact",        label: "Organisational Impact" },
+];
+
+export function CaseStudyLeadership({ onBack }: { onBack: () => void }) {
+  const accent = "#c084fc";
+  const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
+
+  const cards = [
+    { label:"Strategy",  desc:"Align business objectives with user needs and measurable design outcomes.", color:"#60a5fa" },
+    { label:"Systems",   desc:"Build scalable design systems, governance models, and reusable experience frameworks.", color:accent },
+    { label:"People",    desc:"Mentor teams, foster collaboration, and create environments where great design consistently happens.", color:"#34d399" },
+  ];
+
+  return (
+    <BaseCaseStudy onBack={onBack} num="04" accentColor={accent}
+      title="UX Leadership &" titleHighlight="Design Operations"
+      description="Building and scaling design organisations — establishing the processes, culture, governance, and delivery frameworks that enable enterprise design at speed."
+      toc={LEADERSHIP_TOC}
+      meta={[
+        { label: "Scope",    value: "Bounteous · Clarity Travel Technology Solutions" },
+        { label: "Role",     value: "Associate Manager – User Experience Design" },
+        { label: "Period",   value: "2019 – Present" },
+        { label: "Focus",    value: "Leadership · DesignOps · Mentoring · Governance" },
+      ]}
+      heroVisual={
+        <div className="relative w-full h-full flex flex-col justify-center p-8 select-none" style={{ minHeight:320 }}>
+          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage:"linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize:"40px 40px" }} />
+          <div className="relative grid grid-cols-1 gap-3">
+            {cards.map((c, i) => (
+              <div key={i} className="rounded-xl border p-4 flex items-center gap-3" style={{ borderColor:`${c.color}30`, background:`${c.color}08` }}>
+                <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background:c.color }} />
+                <div><div className="text-sm font-bold" style={{ color:c.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{c.label}</div><div className="text-[10px] text-muted-foreground/55" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{c.desc}</div></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      }
+    >
+      {cs("leadership", "01", "Team Leadership",
+        <>
+          <div className="rounded-[20px] border p-6 mb-6" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
+            <p className="text-base font-medium text-foreground/85 leading-[1.65]" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              Great design organisations are built through strong systems, empowered teams, and continuous collaboration — not by individuals working in isolation.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {cards.map((c, i) => (
+              <div key={i} className="rounded-[20px] border border-border p-7 relative overflow-hidden hover:border-white/14 transition-all group" style={{ background:`rgba(${c.color==="60a5fa"?"96,165,250":c.color=="#c084fc"?"192,132,252":"52,211,153"},0.04)` }}>
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${c.color}45,transparent)` }} />
+                <div className="w-10 h-10 rounded-xl border border-border flex items-center justify-center mb-5"><div className="w-2.5 h-2.5 rounded-full" style={{ background:c.color }} /></div>
+                <h3 className="text-xl font-bold text-foreground mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{c.label}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {cs("mentoring", "02", "Mentoring",
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { tier:"1:1 Mentorship",   who:"Direct reports — management track",      scope:"Career trajectory, leadership challenges, stakeholder management.", color:accent },
+            { tier:"Group Mentorship", who:"All ICs — open office hours format",      scope:"Portfolio reviews, career questions, cross-team visibility.", color:"#818cf8" },
+            { tier:"Design Residency", who:"Juniors 0–2yr experience",               scope:"3-month structured programme: research, systems, and product rotations.", color:"#60a5fa" },
+          ].map((m, i) => (
+            <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${m.color}06` }}>
+              <div className="text-[9px] font-medium mb-1" style={{ color:m.color, fontFamily:"'JetBrains Mono',monospace" }}>{m.tier}</div>
+              <div className="text-sm font-bold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.who}</div>
+              <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{m.scope}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {cs("reviews", "03", "Design Reviews",
+        <div className="space-y-3">
+          {[
+            { name:"Weekly Open Crit",          format:"90 min · Anyone can present · Blameless critique norms",            purpose:"Peer feedback, early exploration review, skill development.", facilitator:"Rotating design lead" },
+            { name:"Pre-Handoff Design Review",  format:"60 min · Mandatory before engineering handoff · Checklist-driven",  purpose:"Quality gate: accessibility, token compliance, edge cases, responsive behaviour.", facilitator:"Senior design lead" },
+            { name:"Executive Design Review",    format:"Quarterly · C-suite invited · One product per session",             purpose:"Strategic alignment, brand cohesion, roadmap input.", facilitator:"Design Manager" },
+          ].map((r, i) => (
+            <div key={i} className="rounded-2xl border border-border p-6 flex gap-5 hover:border-white/14 transition-colors" style={{ background:"var(--overlay-xs)" }}>
+              <div className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold" style={{ background:`${accent}15`, color:accent, fontFamily:"'JetBrains Mono',monospace" }}>{String(i+1).padStart(2,"0")}</div>
+              <div><div className="text-sm font-bold text-foreground/85 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{r.name}</div><div className="text-[10px] text-muted-foreground/40 mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{r.format}</div><p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{r.purpose}</p></div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {cs("governance", "04", "Governance",
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { label:"Principles", desc:"What we believe about good design — non-negotiable across all products.", examples:["Clarity over cleverness","Accessibility first","Progressive disclosure"], color:accent },
+            { label:"Standards",  desc:"Specific, measurable requirements all shipped work must meet.",            examples:["WCAG 2.2 AA","Token-only styling","Design review before handoff"], color:"#818cf8" },
+            { label:"Processes",  desc:"How we work together — from concept to ship.",                            examples:["RFC model","Weekly crit","Handoff protocol"], color:"#60a5fa" },
+            { label:"Tools",      desc:"Shared toolstack enabling collaboration and consistency at scale.",        examples:["Figma + Variables","Storybook","Notion DS wiki"], color:"#34d399" },
+          ].map((q, i) => (
+            <div key={i} className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${q.color}06` }}>
+              <div className="flex items-center gap-2 mb-3"><div className="w-2.5 h-2.5 rounded-sm" style={{ background:q.color }} /><span className="text-sm font-bold" style={{ color:q.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{q.label}</span></div>
+              <p className="text-xs text-muted-foreground/60 leading-relaxed mb-3" style={{ fontFamily:"'Inter',sans-serif" }}>{q.desc}</p>
+              {q.examples.map(e => <div key={e} className="flex items-center gap-2 mb-1"><div className="w-1 h-1 rounded-full" style={{ background:q.color }} /><span className="text-[10px] text-muted-foreground/50" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{e}</span></div>)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {cs("delivery", "05", "Delivery Framework",
+        <div className="relative">
+          <div className="hidden sm:block absolute left-0 right-0 top-12 h-px bg-border" />
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 relative z-10">
+            {[
+              { phase:"Discovery",  weeks:"W1–2",  output:"Problem brief, research plan", color:accent },
+              { phase:"Definition", weeks:"W3–4",  output:"IA, flows, design principles", color:"#818cf8" },
+              { phase:"Design",     weeks:"W5–8",  output:"High-fi, prototype, edge cases", color:"#60a5fa" },
+              { phase:"Handoff",    weeks:"W9–10", output:"Annotated specs, tokens, Storybook", color:"#34d399" },
+              { phase:"Review",     weeks:"Post-ship", output:"Analytics review, UX debt log", color:"#f59e0b" },
+            ].map((p, i) => (
+              <div key={i} className="flex flex-col items-center text-center">
+                <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center mb-3 relative z-10" style={{ background:"#09090b", borderColor:`${p.color}40` }}>
+                  <div className="w-2.5 h-2.5 rounded-full" style={{ background:p.color }} />
+                </div>
+                <div className="text-xs font-bold text-foreground/85 mb-0.5" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</div>
+                <div className="text-[9px] text-muted-foreground/40 mb-2" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{p.weeks}</div>
+                <div className="text-[9px] text-muted-foreground/50 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.output}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {cs("impact", "06", "Organisational Impact",
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            {[
+              ["16+", "Years Experience", accent],
+              ["3",   "IC Designers Mentored", "#818cf8"],
+              ["4",   "Design Systems Built", "#60a5fa"],
+              ["5+",  "Industries Served", "#f59e0b"],
+            ].map(([v,l,c],i) => (
+              <div key={i} className="rounded-2xl border border-border p-5 relative overflow-hidden" style={{ background:`${c}06` }}>
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${c}50,transparent)` }} />
+                <div className="text-2xl font-bold mb-1" style={{ color:c as string, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{v}</div>
+                <div className="text-xs text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>{l}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-border">
+            <div><p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Interested in design leadership or advisory?</p></div>
+            <div className="flex gap-3">
+              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button>
+              <button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }} className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90" style={{ background:`linear-gradient(135deg,${accent},#7c3aed)`, fontFamily:"'Inter',sans-serif" }}>Get in Touch</button>
+            </div>
+          </div>
+        </>
+      )}
+    </BaseCaseStudy>
+  );
+}
+
+/* ════════════════════════════════════════════
+   CASE STUDY — AI-Augmented UX Workflow
+════════════════════════════════════════════ */
+
+const AIUX_TOC = [
+  { id: "philosophy",   label: "Philosophy" },
+  { id: "workflow",     label: "Workflow" },
+  { id: "capabilities", label: "Capabilities" },
+  { id: "tools",        label: "Tools" },
+  { id: "results",      label: "Results" },
+];
+
+export function CaseStudyAIUX({ onBack }: { onBack: () => void }) {
+  const accent = "#f59e0b";
+  const cs = (id: string, n: string, label: string, children: React.ReactNode) => <CS id={id} n={n} label={label} accent={accent}>{children}</CS>;
+
+  const PHASES = [
+    { phase:"Research",       saving:"70%", tools:["Dovetail AI","Otter.ai","Claude"], color:"#60a5fa" },
+    { phase:"Ideation",       saving:"60%", tools:["Midjourney","FigJam AI","Claude"], color:"#a78bfa" },
+    { phase:"Design",         saving:"40%", tools:["Figma AI","Cursor","V0"],          color:"#34d399" },
+    { phase:"Documentation",  saving:"75%", tools:["Claude","Supernova","Copilot"],   color:accent },
+    { phase:"Handoff",        saving:"65%", tools:["Copilot","Axe Script","Style Dict"], color:"#fb7185" },
+    { phase:"Optimise",       saving:"50%", tools:["Maze AI","Hotjar AI","Lookback"], color:"#c084fc" },
+  ];
+
+  const PRINCIPLES = [
+    { icon: Users,        color:"#60a5fa", title:"Human-Centered",  desc:"AI amplifies human judgment — it never replaces empathy, creativity, and ethical reasoning." },
+    { icon: BarChart3,    color:accent,    title:"Evidence-Based",  desc:"Every AI-assisted decision is grounded in user data and measured against real outcomes." },
+    { icon: Shield,       color:"#34d399", title:"Transparent",     desc:"AI contributions are explicitly disclosed — always clear about what AI made and what humans made." },
+    { icon: CheckCircle2, color:"#c084fc", title:"Responsible",     desc:"We audit AI outputs for bias, accessibility failures, and factual errors before anything ships." },
+  ];
+
+  const IMPACT = [
+    { metric:"70%", label:"Faster Research",        sub:"Synthesis from weeks to 48 hours",           color:"#60a5fa", rgb:"96,165,250" },
+    { metric:"10×", label:"Accelerated Design",     sub:"More concepts explored per sprint",          color:"#a78bfa", rgb:"167,139,250" },
+    { metric:"75%", label:"Better Documentation",   sub:"Reduction in component doc time",            color:"#34d399", rgb:"52,211,153" },
+    { metric:"3×",  label:"Design System Scale",    sub:"Faster token and variant creation",          color:"#818cf8", rgb:"129,140,248" },
+    { metric:"60%", label:"Stronger Collaboration", sub:"Fewer handoff errors and rework rounds",     color:"#c084fc", rgb:"192,132,252" },
+    { metric:"30%", label:"Faster Delivery",        sub:"Sprint velocity post-AI integration",        color:accent,   rgb:"245,158,11" },
+  ];
+
+  return (
+    <BaseCaseStudy onBack={onBack} num="05" accentColor={accent}
+      title="AI-Augmented" titleHighlight="UX Workflow"
+      description="How AI tooling transformed the end-to-end UX lifecycle — reducing repeatable work, accelerating exploration, and enabling teams to ship with greater quality."
+      toc={AIUX_TOC}
+      meta={[
+        { label: "Scope",     value: "Bounteous · Enterprise Clients" },
+        { label: "Role",      value: "Associate Manager – UX Design" },
+        { label: "Period",    value: "2022 – Present" },
+        { label: "Tools",     value: "Claude · ChatGPT · Gemini · Figma Make · Cursor · GitHub Copilot" },
+        { label: "Impact",    value: "60% avg. time saved per phase" },
+      ]}
+      heroVisual={
+        <div className="relative w-full h-full flex flex-col justify-center p-8 select-none" style={{ minHeight:320 }}>
+          <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage:"linear-gradient(var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px),linear-gradient(90deg,var(--grid-px,rgba(0,0,0,0.07)) 1px,transparent 1px)", backgroundSize:"36px 36px" }} />
+          <div className="relative">
+            <div className="text-[9px] text-muted-foreground/30 uppercase tracking-widest mb-4 text-center" style={{ fontFamily:"'JetBrains Mono',monospace" }}>AI Tooling Across the UX Lifecycle</div>
+            <div className="grid grid-cols-3 gap-2">
+              {PHASES.map((p, i) => (
+                <div key={i} className="rounded-xl border py-2 px-2.5 text-center" style={{ borderColor:`${p.color}35`, background:`${p.color}10` }}>
+                  <div className="text-[9px] font-semibold mb-0.5" style={{ color:p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</div>
+                  <div className="text-[8px]" style={{ color:`${p.color}80`, fontFamily:"'JetBrains Mono',monospace" }}>{p.saving} saved</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      }
+    >
+      {cs("philosophy", "01", "Philosophy",
+        <>
+          <div className="rounded-[20px] border p-8 mb-6 relative overflow-hidden" style={{ borderColor:`${accent}25`, background:`${accent}06` }}>
+            <blockquote className="text-xl md:text-2xl font-bold text-foreground/90 leading-[1.2] mb-4" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>
+              "AI doesn't replace design thinking — it amplifies it."
+            </blockquote>
+            <p className="text-sm text-muted-foreground/65 max-w-xl leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>
+              Our AI integration strategy was built on one framework: identify every task that is mechanical, repeatable, and low-judgment. Apply AI there. Protect every task that requires synthesis, empathy, or strategic reasoning. Apply human craft there.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { label:"AI handles",       items:"Transcription · Synthesis · Documentation · First-draft generation · Code boilerplate", c:accent },
+              { label:"Humans handle",    items:"Empathy · Strategic framing · Quality judgment · Ethical reasoning · Novel problem-solving", c:"#a78bfa" },
+              { label:"Both together",    items:"Concept exploration · Design critique · Research analysis · Accessibility review", c:"#34d399" },
+            ].map((col, i) => (
+              <div key={i} className="rounded-2xl border border-border p-4" style={{ background:`${col.c}06` }}>
+                <div className="text-[9px] font-medium uppercase tracking-widest mb-2" style={{ color:col.c, fontFamily:"'JetBrains Mono',monospace" }}>{col.label}</div>
+                {col.items.split(" · ").map(item => <div key={item} className="flex items-center gap-1.5 mb-1.5"><div className="w-1 h-1 rounded-full shrink-0" style={{ background:col.c }} /><span className="text-[10px] text-muted-foreground/60" style={{ fontFamily:"'Inter',sans-serif" }}>{item}</span></div>)}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {cs("workflow", "02", "AI Workflow",
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {PHASES.map((p, i) => (
+            <motion.div key={i} initial={{ opacity:0, y:10 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true, margin:"-20px" }} transition={{ delay:i*0.07, duration:0.4, ease:[0.25,0.1,0.25,1] }}
+              className="rounded-2xl border border-border p-5 hover:border-white/14 transition-colors" style={{ background:`${p.color}07` }}>
+              <div className="text-[9px] font-medium mb-2" style={{ color:p.color, fontFamily:"'JetBrains Mono',monospace" }}>Phase {String(i+1).padStart(2,"0")}</div>
+              <div className="text-sm font-bold text-foreground/85 mb-3" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.phase}</div>
+              <div className="space-y-1 mb-4">
+                {p.tools.map(t => <div key={t} className="text-[9px] text-muted-foreground/50 flex items-center gap-1.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}><div className="w-1 h-1 rounded-full" style={{ background:p.color }} />{t}</div>)}
+              </div>
+              <div className="border-t border-border pt-2">
+                <div className="text-[8px] text-muted-foreground/30 mb-0.5" style={{ fontFamily:"'JetBrains Mono',monospace" }}>Time saved</div>
+                <div className="text-lg font-bold" style={{ color:p.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.saving}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      {cs("capabilities", "03", "AI Operating Principles",
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {PRINCIPLES.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <div key={i} className="rounded-2xl border border-border p-6 hover:border-white/14 transition-all group" style={{ background:`rgba(${p.color==="60a5fa"?"96,165,250":p.color==="#f59e0b"?"245,158,11":p.color==="#34d399"?"52,211,153":"192,132,252"},0.04)` }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 border border-border" style={{ background:`${p.color}10` }}><Icon size={16} style={{ color:p.color }} /></div>
+                <h3 className="text-sm font-bold text-foreground/85 mb-2" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>{p.title}</h3>
+                <p className="text-xs text-muted-foreground/60 leading-relaxed" style={{ fontFamily:"'Inter',sans-serif" }}>{p.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {cs("tools", "04", "Tools in My Workflow",
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { group:"Research",      color:"#60a5fa", tools:["ChatGPT","Claude","Gemini","FigJam AI","Figma Make"] },
+            { group:"Design",        color:"#a78bfa", tools:["Figma Make","Builder.io","Cursor","GitHub Copilot"] },
+            { group:"Documentation", color:"#34d399", tools:["Claude","ChatGPT","Gemini","Notion AI"] },
+            { group:"Productivity",  color:accent,   tools:["Cursor","Microsoft Copilot","ChatGPT","GitHub"] },
+          ].map((g, gi) => (
+            <div key={gi} className="rounded-2xl border border-border p-5" style={{ background:`${g.color}05` }}>
+              <div className="flex items-center gap-2 mb-4"><div className="w-2 h-2 rounded-full" style={{ background:g.color }} /><span className="text-[9px] font-semibold uppercase tracking-widest" style={{ color:g.color, fontFamily:"'JetBrains Mono',monospace" }}>{g.group}</span></div>
+              <div className="flex flex-wrap gap-1.5">
+                {g.tools.map(t => <span key={t} className="px-2 py-1 text-[9px] rounded-lg border border-border text-muted-foreground/55" style={{ fontFamily:"'JetBrains Mono',monospace", background:"var(--overlay-xs)" }}>{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {cs("results", "05", "Results",
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+            {IMPACT.map((m, i) => (
+              <motion.div key={i} initial={{ opacity:0, scale:0.96 }} whileInView={{ opacity:1, scale:1 }} viewport={{ once:true, margin:"-20px" }} transition={{ duration:0.4, delay:i*0.07, ease:[0.25,0.1,0.25,1] }}
+                className="rounded-[20px] border border-border p-5 relative overflow-hidden hover:border-white/14 transition-colors" style={{ background:`rgba(${m.rgb},0.05)` }}>
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${m.color}55,transparent)` }} />
+                <div className="text-2xl font-bold mb-1" style={{ color:m.color, fontFamily:"'Bricolage Grotesque',sans-serif" }}>{m.metric}</div>
+                <div className="text-xs font-semibold text-foreground/80 mb-0.5" style={{ fontFamily:"'Inter',sans-serif" }}>{m.label}</div>
+                <div className="text-[10px] text-muted-foreground/40" style={{ fontFamily:"'JetBrains Mono',monospace" }}>{m.sub}</div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-border">
+            <div><p className="text-sm font-semibold text-foreground/80 mb-1" style={{ fontFamily:"'Bricolage Grotesque',sans-serif" }}>Want to explore AI integration for your design org?</p></div>
+            <div className="flex gap-3">
+              <button onClick={onBack} className="px-5 py-2.5 rounded-xl text-sm border border-border text-muted-foreground hover:text-foreground transition-all" style={{ fontFamily:"'Inter',sans-serif" }}>← Back</button>
+              <button onClick={() => { onBack(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior:"smooth" }), 300); }} className="px-5 py-2.5 rounded-xl text-sm font-medium text-white transition-all hover:opacity-90" style={{ background:`linear-gradient(135deg,${accent},#d97706)`, fontFamily:"'Inter',sans-serif", boxShadow:`0 4px 16px ${accent}30` }}>Get in Touch</button>
+            </div>
+          </div>
+        </>
+      )}
+    </BaseCaseStudy>
   );
 }
